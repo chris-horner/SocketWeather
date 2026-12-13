@@ -1,0 +1,553 @@
+{
+  "meta": {
+    "issue_time_utc": "2026-12-12T01:15:17Z",
+    "issue_time_next_utc": "2026-12-12T05:05:00Z",
+    "local_timezone": "Australia/Melbourne"
+  },
+  "fcst": {
+    "summary": {
+      "region_text": null,
+      "region_coastal_text": null,
+      "sub_region_coastal_text": null,
+      "sub_region_text": null,
+      "public_district_text": null,
+      "seas_text": null,
+      "coast_text": null,
+      "locality_text": null
+    },
+    "daily": [
+      {
+        "date_utc": "2026-12-11T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "radiation": {
+              "advice_summary": {
+                "metropolitan_text": null,
+                "public_district_text": null,
+                "locality_text": "Sun protection 8:50am to 5:40pm, UV Index predicted to reach 13 [Extreme]"
+              }
+            },
+            "wind": {
+              "coastal": {
+                "coast_text": null
+              },
+              "warning_summary": {
+                "coast_text": null
+              }
+            },
+            "weather": {
+              "precis_text": "Sunny.",
+              "locality_text": "Sunny. Winds easterly 15 to 20 km/h shifting south to southwesterly in the early afternoon then becoming light in the late evening.",
+              "region_text": null,
+              "public_district_text": null,
+              "metropolitan_text": null,
+              "seas_text": null,
+              "coast_text": null
+            },
+            "heatwave": {
+              "country_text": null,
+              "link_map_image": null
+            },
+            "tropical_system_situation": {
+              "coast_text": null
+            }
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "caution": {
+              "coast_text": null
+            },
+            "sea_height_summary": {
+              "coast_text": null
+            },
+            "swell_1st_summary": {
+              "coast_text": null
+            },
+            "swell_2nd_summary": {
+              "coast_text": null
+            },
+            "wave_summary": {
+              "coast_text": null
+            },
+            "surf_danger": {
+              "metropolitan_text": null,
+              "public_district_text": null,
+              "locality_text": null
+            }
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "fire_danger": {
+              "rating": {
+                "fire_district_code": null,
+                "public_district_code": null
+              },
+              "metropolitan_text": null,
+              "public_district_text": null,
+              "locality_text": "Moderate",
+              "region_text": null
+            }
+          }
+        }
+      },
+      {
+        "date_utc": "2026-12-12T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "radiation": {
+              "advice_summary": {
+                "metropolitan_text": null,
+                "public_district_text": null,
+                "locality_text": null
+              }
+            },
+            "wind": {
+              "coastal": {
+                "coast_text": null
+              },
+              "warning_summary": {
+                "coast_text": null
+              }
+            },
+            "weather": {
+              "precis_text": "Shower or two.",
+              "locality_text": "Partly cloudy. High chance of showers, most likely in the afternoon and evening. The chance of a thunderstorm in the afternoon. Light winds becoming southerly 15 to 20 km/h in the late afternoon then tending southwesterly in the late evening.",
+              "region_text": null,
+              "public_district_text": null,
+              "metropolitan_text": null,
+              "seas_text": null,
+              "coast_text": null
+            },
+            "heatwave": {
+              "country_text": null,
+              "link_map_image": null
+            },
+            "tropical_system_situation": {
+              "coast_text": null
+            }
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "caution": {
+              "coast_text": null
+            },
+            "sea_height_summary": {
+              "coast_text": null
+            },
+            "swell_1st_summary": {
+              "coast_text": null
+            },
+            "swell_2nd_summary": {
+              "coast_text": null
+            },
+            "wave_summary": {
+              "coast_text": null
+            },
+            "surf_danger": {
+              "metropolitan_text": null,
+              "public_district_text": null,
+              "locality_text": null
+            }
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "fire_danger": {
+              "rating": {
+                "fire_district_code": null,
+                "public_district_code": null
+              },
+              "metropolitan_text": null,
+              "public_district_text": null,
+              "locality_text": null,
+              "region_text": null
+            }
+          }
+        }
+      },
+      {
+        "date_utc": "2026-12-13T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "radiation": {
+              "advice_summary": {
+                "metropolitan_text": null,
+                "public_district_text": null,
+                "locality_text": null
+              }
+            },
+            "wind": {
+              "coastal": {
+                "coast_text": null
+              },
+              "warning_summary": {
+                "coast_text": null
+              }
+            },
+            "weather": {
+              "precis_text": "Partly cloudy.",
+              "locality_text": "Partly cloudy. Light winds becoming southerly 15 to 25 km/h during the afternoon then becoming light during the evening.",
+              "region_text": null,
+              "public_district_text": null,
+              "metropolitan_text": null,
+              "seas_text": null,
+              "coast_text": null
+            },
+            "heatwave": {
+              "country_text": null,
+              "link_map_image": null
+            },
+            "tropical_system_situation": {
+              "coast_text": null
+            }
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "caution": {
+              "coast_text": null
+            },
+            "sea_height_summary": {
+              "coast_text": null
+            },
+            "swell_1st_summary": {
+              "coast_text": null
+            },
+            "swell_2nd_summary": {
+              "coast_text": null
+            },
+            "wave_summary": {
+              "coast_text": null
+            },
+            "surf_danger": {
+              "metropolitan_text": null,
+              "public_district_text": null,
+              "locality_text": null
+            }
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "fire_danger": {
+              "rating": {
+                "fire_district_code": null,
+                "public_district_code": null
+              },
+              "metropolitan_text": null,
+              "public_district_text": null,
+              "locality_text": null,
+              "region_text": null
+            }
+          }
+        }
+      },
+      {
+        "date_utc": "2026-12-14T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "radiation": {
+              "advice_summary": {
+                "metropolitan_text": null,
+                "public_district_text": null,
+                "locality_text": null
+              }
+            },
+            "wind": {
+              "coastal": {
+                "coast_text": null
+              },
+              "warning_summary": {
+                "coast_text": null
+              }
+            },
+            "weather": {
+              "precis_text": "Partly cloudy.",
+              "locality_text": "Partly cloudy. Light winds becoming southerly 15 to 25 km/h during the day then becoming light during the evening.",
+              "region_text": null,
+              "public_district_text": null,
+              "metropolitan_text": null,
+              "seas_text": null,
+              "coast_text": null
+            },
+            "heatwave": {
+              "country_text": null,
+              "link_map_image": null
+            },
+            "tropical_system_situation": {
+              "coast_text": null
+            }
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "caution": {
+              "coast_text": null
+            },
+            "sea_height_summary": {
+              "coast_text": null
+            },
+            "swell_1st_summary": {
+              "coast_text": null
+            },
+            "swell_2nd_summary": {
+              "coast_text": null
+            },
+            "wave_summary": {
+              "coast_text": null
+            },
+            "surf_danger": {
+              "metropolitan_text": null,
+              "public_district_text": null,
+              "locality_text": null
+            }
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "fire_danger": {
+              "rating": {
+                "fire_district_code": null,
+                "public_district_code": null
+              },
+              "metropolitan_text": null,
+              "public_district_text": null,
+              "locality_text": null,
+              "region_text": null
+            }
+          }
+        }
+      },
+      {
+        "date_utc": "2026-12-15T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "radiation": {
+              "advice_summary": {
+                "metropolitan_text": null,
+                "public_district_text": null,
+                "locality_text": null
+              }
+            },
+            "wind": {
+              "coastal": {
+                "coast_text": null
+              },
+              "warning_summary": {
+                "coast_text": null
+              }
+            },
+            "weather": {
+              "precis_text": "Cloud clearing.",
+              "locality_text": "Cloud clearing. Light winds becoming southerly 15 to 20 km/h during the day.",
+              "region_text": null,
+              "public_district_text": null,
+              "metropolitan_text": null,
+              "seas_text": null,
+              "coast_text": null
+            },
+            "heatwave": {
+              "country_text": null,
+              "link_map_image": null
+            },
+            "tropical_system_situation": {
+              "coast_text": null
+            }
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "caution": {
+              "coast_text": null
+            },
+            "sea_height_summary": {
+              "coast_text": null
+            },
+            "swell_1st_summary": {
+              "coast_text": null
+            },
+            "swell_2nd_summary": {
+              "coast_text": null
+            },
+            "wave_summary": {
+              "coast_text": null
+            },
+            "surf_danger": {
+              "metropolitan_text": null,
+              "public_district_text": null,
+              "locality_text": null
+            }
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "fire_danger": {
+              "rating": {
+                "fire_district_code": null,
+                "public_district_code": null
+              },
+              "metropolitan_text": null,
+              "public_district_text": null,
+              "locality_text": null,
+              "region_text": null
+            }
+          }
+        }
+      },
+      {
+        "date_utc": "2026-12-16T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "radiation": {
+              "advice_summary": {
+                "metropolitan_text": null,
+                "public_district_text": null,
+                "locality_text": null
+              }
+            },
+            "wind": {
+              "coastal": {
+                "coast_text": null
+              },
+              "warning_summary": {
+                "coast_text": null
+              }
+            },
+            "weather": {
+              "precis_text": "Mostly sunny.",
+              "locality_text": "Mostly sunny. Slight chance of a shower. Light winds becoming south to southwesterly 20 to 30 km/h during the day.",
+              "region_text": null,
+              "public_district_text": null,
+              "metropolitan_text": null,
+              "seas_text": null,
+              "coast_text": null
+            },
+            "heatwave": {
+              "country_text": null,
+              "link_map_image": null
+            },
+            "tropical_system_situation": {
+              "coast_text": null
+            }
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "caution": {
+              "coast_text": null
+            },
+            "sea_height_summary": {
+              "coast_text": null
+            },
+            "swell_1st_summary": {
+              "coast_text": null
+            },
+            "swell_2nd_summary": {
+              "coast_text": null
+            },
+            "wave_summary": {
+              "coast_text": null
+            },
+            "surf_danger": {
+              "metropolitan_text": null,
+              "public_district_text": null,
+              "locality_text": null
+            }
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "fire_danger": {
+              "rating": {
+                "fire_district_code": null,
+                "public_district_code": null
+              },
+              "metropolitan_text": null,
+              "public_district_text": null,
+              "locality_text": null,
+              "region_text": null
+            }
+          }
+        }
+      },
+      {
+        "date_utc": "2026-12-17T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "radiation": {
+              "advice_summary": {
+                "metropolitan_text": null,
+                "public_district_text": null,
+                "locality_text": null
+              }
+            },
+            "wind": {
+              "coastal": {
+                "coast_text": null
+              },
+              "warning_summary": {
+                "coast_text": null
+              }
+            },
+            "weather": {
+              "precis_text": "Partly cloudy.",
+              "locality_text": "Partly cloudy. Winds southerly 20 to 30 km/h.",
+              "region_text": null,
+              "public_district_text": null,
+              "metropolitan_text": null,
+              "seas_text": null,
+              "coast_text": null
+            },
+            "heatwave": {
+              "country_text": null,
+              "link_map_image": null
+            },
+            "tropical_system_situation": {
+              "coast_text": null
+            }
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "caution": {
+              "coast_text": null
+            },
+            "sea_height_summary": {
+              "coast_text": null
+            },
+            "swell_1st_summary": {
+              "coast_text": null
+            },
+            "swell_2nd_summary": {
+              "coast_text": null
+            },
+            "wave_summary": {
+              "coast_text": null
+            },
+            "surf_danger": {
+              "metropolitan_text": null,
+              "public_district_text": null,
+              "locality_text": null
+            }
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "fire_danger": {
+              "rating": {
+                "fire_district_code": null,
+                "public_district_code": null
+              },
+              "metropolitan_text": null,
+              "public_district_text": null,
+              "locality_text": null,
+              "region_text": null
+            }
+          }
+        }
+      }
+    ]
+  }
+}

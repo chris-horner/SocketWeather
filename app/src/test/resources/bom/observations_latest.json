@@ -1,0 +1,74 @@
+{
+  "stn": {
+    "identity": {
+      "bom_stn_num": 86338,
+      "river_stn_id": null,
+      "bom_stn_name": "Melbourne (Olympic Park)",
+      "wmo_stn_id": 95936,
+      "wigos_stn_id": null,
+      "ht_above_msl": 7.53,
+      "ht_barometer": 7.5
+    },
+    "location": {
+      "lat_dec_deg": -37.8255,
+      "long_dec_deg": 144.9816,
+      "timezone": "Australia/Melbourne"
+    }
+  },
+  "obs": {
+    "datetime_utc": "2026-12-12T02:00:00Z",
+    "temp": {
+      "dry_bulb_1min_cel": 26.5,
+      "apparent_1min_cel": 26.39,
+      "dew_pnt_1min_cel": 16.14,
+      "wet_bulb_1min_avg_cel": 20.13,
+      "wet_bulb_globe_sun_cel": 26.15,
+      "wet_bulb_globe_shade_cel": 22.04,
+      "wet_bulb_depression_cel": 6.37,
+      "dry_bulb_max_cel": 28.9,
+      "dry_bulb_max_time_utc": "2026-12-12T01:03:00Z",
+      "dry_bulb_min_cel": 13.7,
+      "dry_bulb_min_time_utc": "2026-12-11T15:57:00Z",
+      "rel_hum_percent": 53.0
+    },
+    "pres": {
+      "stn_lvl_hpa": null,
+      "msl_hpa": 1011.6,
+      "qnh_hpa": 1011.6
+    },
+    "wind": {
+      "speed_10m_mps": 2.881,
+      "dirn_10m_ord": "SSW",
+      "gust_speed_10m_mps": 4.63,
+      "gust_dirn_10m_deg_t": 9.0,
+      "gust_speed_10m_max_mps": 4.63,
+      "gust_10m_max_utc": "2026-12-11T23:45:00Z",
+      "run_2m_total_m": null
+    },
+    "precip": {
+      "since_0900lct_total_mm": 0.0,
+      "since_0000lct_total_mm": 0.0,
+      "24h_0900lct_total_mm": 0.0,
+      "10min_total_mm": 0.0,
+      "1h_total_mm": 0.0,
+      "24h_total_mm": null
+    },
+    "visibility": {
+      "horiz_m": 55596.0
+    },
+    "cloud": {
+      "base_ht_s1_m": null,
+      "base_ht_s2_m": null,
+      "base_ht_s3_m": null,
+      "base_ht_s4_m": null,
+      "base_ht_s5_m": null,
+      "total_cover_amt_text": null,
+      "low_layer_cover_amt_okta": null,
+      "low_layer_height_m": null,
+      "med_layer_cover_amt_okta": null,
+      "med_layer_height_m": null,
+      "high_layer_cover_amt_okta": null,
+      "high_layer_height_m": null
+    }
+  }
+}

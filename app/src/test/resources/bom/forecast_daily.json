@@ -1,0 +1,306 @@
+{
+  "meta": {
+    "issue_time_utc": "2026-12-12T01:21:21Z",
+    "issue_time_next_utc": "2026-12-12T07:00:00Z",
+    "local_timezone": "Australia/Melbourne"
+  },
+  "fcst": {
+    "daily": [
+      {
+        "date_utc": "2026-12-11T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "temp_max_cel": 32.600002,
+            "temp_min_cel": 14.2,
+            "precip": {
+              "exceeding_10percentchance_total_mm": 0.0,
+              "exceeding_25percentchance_total_mm": 0.0,
+              "exceeding_50percentchance_total_mm": 0.0,
+              "exceeding_75percentchance_total_mm": 0.0,
+              "any_probability_percent": 4.0,
+              "any_restofday_probability_percent": 2.0,
+              "10mm_probability_percent": 0.0,
+              "25mm_probability_percent": 0.0
+            },
+            "weather": {
+              "icon_code": 1
+            },
+            "radiation": {
+              "uv_clear_sky_max_code": 12.99379,
+              "uv_period_start": "2026-12-11T21:50:00Z",
+              "uv_period_end": "2026-12-12T06:40:00Z"
+            }
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "snow": {}
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "sea": {}
+          }
+        },
+        "astro": {
+          "sunrise_utc": null,
+          "sunset_utc": null
+        }
+      },
+      {
+        "date_utc": "2026-12-12T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "temp_max_cel": 29.300001,
+            "temp_min_cel": 19.7,
+            "precip": {
+              "exceeding_10percentchance_total_mm": 8.4,
+              "exceeding_25percentchance_total_mm": 4.1,
+              "exceeding_50percentchance_total_mm": 1.3,
+              "exceeding_75percentchance_total_mm": 0.0,
+              "any_probability_percent": 73.0,
+              "any_restofday_probability_percent": 39.0,
+              "10mm_probability_percent": 7.0,
+              "25mm_probability_percent": 1.0
+            },
+            "weather": {
+              "icon_code": 11
+            },
+            "radiation": {
+              "uv_clear_sky_max_code": 13.57312,
+              "uv_period_start": "2026-12-12T21:40:00Z",
+              "uv_period_end": "2026-12-13T06:40:00Z"
+            }
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "snow": {}
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "sea": {}
+          }
+        },
+        "astro": {
+          "sunrise_utc": null,
+          "sunset_utc": null
+        }
+      },
+      {
+        "date_utc": "2026-12-13T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "temp_max_cel": 25.6,
+            "temp_min_cel": 17.5,
+            "precip": {
+              "exceeding_10percentchance_total_mm": 0.2,
+              "exceeding_25percentchance_total_mm": 0.0,
+              "exceeding_50percentchance_total_mm": 0.0,
+              "exceeding_75percentchance_total_mm": 0.0,
+              "any_probability_percent": 11.0,
+              "10mm_probability_percent": 0.0,
+              "25mm_probability_percent": 0.0
+            },
+            "weather": {
+              "icon_code": 3
+            },
+            "radiation": {
+              "uv_clear_sky_max_code": 13.18252,
+              "uv_period_start": "2026-12-13T21:50:00Z",
+              "uv_period_end": "2026-12-14T06:40:00Z"
+            }
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "snow": {}
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "sea": {}
+          }
+        },
+        "astro": {
+          "sunrise_utc": null,
+          "sunset_utc": null
+        }
+      },
+      {
+        "date_utc": "2026-12-14T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "temp_max_cel": 22.300001,
+            "temp_min_cel": 14.900001,
+            "precip": {
+              "exceeding_10percentchance_total_mm": 0.0,
+              "exceeding_25percentchance_total_mm": 0.0,
+              "exceeding_50percentchance_total_mm": 0.0,
+              "exceeding_75percentchance_total_mm": 0.0,
+              "any_probability_percent": 7.0,
+              "10mm_probability_percent": 0.0,
+              "25mm_probability_percent": 0.0
+            },
+            "weather": {
+              "icon_code": 4
+            },
+            "radiation": {
+              "uv_clear_sky_max_code": 12.8864,
+              "uv_period_start": "2026-12-14T21:50:00Z",
+              "uv_period_end": "2026-12-15T06:40:00Z"
+            }
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "snow": {}
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "sea": {}
+          }
+        },
+        "astro": {
+          "sunrise_utc": null,
+          "sunset_utc": null
+        }
+      },
+      {
+        "date_utc": "2026-12-15T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "temp_max_cel": 23.300001,
+            "temp_min_cel": 14.1,
+            "precip": {
+              "exceeding_10percentchance_total_mm": 0.0,
+              "exceeding_25percentchance_total_mm": 0.0,
+              "exceeding_50percentchance_total_mm": 0.0,
+              "exceeding_75percentchance_total_mm": 0.0,
+              "any_probability_percent": 4.0,
+              "10mm_probability_percent": 0.0,
+              "25mm_probability_percent": 0.0
+            },
+            "weather": {
+              "icon_code": 3
+            },
+            "radiation": {}
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "snow": {}
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "sea": {}
+          }
+        },
+        "astro": {
+          "sunrise_utc": null,
+          "sunset_utc": null
+        }
+      },
+      {
+        "date_utc": "2026-12-16T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "temp_max_cel": 24.7,
+            "temp_min_cel": 14.0,
+            "precip": {
+              "exceeding_10percentchance_total_mm": 0.5,
+              "exceeding_25percentchance_total_mm": 0.0,
+              "exceeding_50percentchance_total_mm": 0.0,
+              "exceeding_75percentchance_total_mm": 0.0,
+              "any_probability_percent": 17.0,
+              "10mm_probability_percent": 1.0,
+              "25mm_probability_percent": 0.0
+            },
+            "weather": {
+              "icon_code": 3
+            },
+            "radiation": {}
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "snow": {}
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "sea": {}
+          }
+        },
+        "astro": {
+          "sunrise_utc": null,
+          "sunset_utc": null
+        }
+      },
+      {
+        "date_utc": "2026-12-17T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "temp_max_cel": 19.5,
+            "temp_min_cel": 14.5,
+            "precip": {
+              "exceeding_10percentchance_total_mm": 0.3,
+              "exceeding_25percentchance_total_mm": 0.0,
+              "exceeding_50percentchance_total_mm": 0.0,
+              "exceeding_75percentchance_total_mm": 0.0,
+              "any_probability_percent": 12.0,
+              "10mm_probability_percent": 0.0,
+              "25mm_probability_percent": 0.0
+            },
+            "weather": {
+              "icon_code": 3
+            },
+            "radiation": {}
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "snow": {}
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "sea": {}
+          }
+        },
+        "astro": {
+          "sunrise_utc": null,
+          "sunset_utc": null
+        }
+      },
+      {
+        "date_utc": "2026-12-18T13:00:00Z",
+        "atm": {
+          "surf_air": {
+            "temp_min_cel": 14.7,
+            "precip": {},
+            "weather": {},
+            "radiation": {}
+          }
+        },
+        "terr": {
+          "surf_land": {
+            "snow": {}
+          }
+        },
+        "ocn": {
+          "surf_water": {
+            "sea": {}
+          }
+        },
+        "astro": {
+          "sunrise_utc": null,
+          "sunset_utc": null
+        }
+      }
+    ]
+  }
+}

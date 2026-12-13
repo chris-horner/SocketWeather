@@ -1,0 +1,404 @@
+{
+  "place": {
+    "elevation": 40.0,
+    "id": "o246581746",
+    "coordinate": {
+      "longitude": 144.983707,
+      "latitude": -37.783332
+    },
+    "gridcells": {
+      "forecast": {
+        "x": 553,
+        "y": 144
+      }
+    },
+    "name": "Fitzroy North",
+    "postcode": {
+      "name": "3068",
+      "description": null
+    },
+    "timezone": "Australia/Melbourne",
+    "type": "place",
+    "location_hierarchy": {
+      "region": [
+        {
+          "aac": "AUS_FA001",
+          "description": "Australia"
+        },
+        {
+          "aac": "VIC_FA001",
+          "description": "Victoria"
+        }
+      ],
+      "public_district": {
+        "aac": "VIC_PW007",
+        "description": "Central"
+      },
+      "coast": {
+        "aac": "VIC_MW005",
+        "description": "Port Phillip"
+      },
+      "marine_coast": {
+        "aac": "VIC_MW005",
+        "description": "Port Phillip"
+      },
+      "fire_district": {
+        "aac": "VIC_FW007",
+        "description": "Central"
+      },
+      "flood_watch_area": [
+        {
+          "aac": "VIC_FL036",
+          "description": "Yarra River downstream of Warrandyte"
+        }
+      ],
+      "metropolitan": [
+        {
+          "aac": "VIC_ME005",
+          "description": "Melbourne Inner Suburbs"
+        },
+        {
+          "aac": "VIC_ME013",
+          "description": "Melbourne Inner Suburbs Thunderstorm Warning Area"
+        },
+        {
+          "aac": "VIC_ME001",
+          "description": "Melbourne"
+        },
+        {
+          "aac": "VIC_ME004",
+          "description": "Greater Melbourne and Surrounds"
+        }
+      ],
+      "coast_warn": [
+        {
+          "aac": "",
+          "description": "",
+          "startPoint": null,
+          "endPoint": null
+        }
+      ],
+      "tidal_location": {
+        "aac": "VIC_TP027",
+        "description": "St Kilda"
+      },
+      "nearest": {
+        "elevation": 7.53,
+        "id": "86338",
+        "coordinate": {
+          "longitude": 144.9816,
+          "latitude": -37.8255
+        },
+        "gridcells": {
+          "forecast": {
+            "x": 553,
+            "y": 143
+          }
+        },
+        "name": "Melbourne (Olympic Park)",
+        "state": "VIC",
+        "timezone": "Australia/Melbourne",
+        "postcode": {
+          "name": null,
+          "description": null
+        },
+        "type": "bom_stn",
+        "distance": 4692.528,
+        "feature_code": "bom_stn",
+        "is_alpine": false
+      },
+      "nearby": [
+        {
+          "elevation": 78.4,
+          "id": "86038",
+          "coordinate": {
+            "longitude": 144.9066,
+            "latitude": -37.7276
+          },
+          "gridcells": {
+            "forecast": {
+              "x": 552,
+              "y": 145
+            }
+          },
+          "name": "Essendon Airport",
+          "state": "VIC",
+          "timezone": "Australia/Melbourne",
+          "postcode": {
+            "name": null,
+            "description": null
+          },
+          "type": "bom_stn",
+          "distance": 9184.587,
+          "feature_code": "bom_stn",
+          "is_alpine": false
+        },
+        {
+          "elevation": 66.1,
+          "id": "86068",
+          "coordinate": {
+            "longitude": 145.0972,
+            "latitude": -37.7408
+          },
+          "gridcells": {
+            "forecast": {
+              "x": 555,
+              "y": 145
+            }
+          },
+          "name": "Viewbank",
+          "state": "VIC",
+          "timezone": "Australia/Melbourne",
+          "postcode": {
+            "name": null,
+            "description": null
+          },
+          "type": "bom_stn",
+          "distance": 11040.947,
+          "feature_code": "bom_stn",
+          "is_alpine": false
+        },
+        {
+          "elevation": 113.4,
+          "id": "86282",
+          "coordinate": {
+            "longitude": 144.8329,
+            "latitude": -37.6654
+          },
+          "gridcells": {
+            "forecast": {
+              "x": 551,
+              "y": 147
+            }
+          },
+          "name": "Melbourne Airport",
+          "state": "VIC",
+          "timezone": "Australia/Melbourne",
+          "postcode": {
+            "name": null,
+            "description": null
+          },
+          "type": "bom_stn",
+          "distance": 18651.736,
+          "feature_code": "bom_stn",
+          "is_alpine": false
+        },
+        {
+          "elevation": 20.1,
+          "id": "87031",
+          "coordinate": {
+            "longitude": 144.7565,
+            "latitude": -37.8565
+          },
+          "gridcells": {
+            "forecast": {
+              "x": 550,
+              "y": 143
+            }
+          },
+          "name": "Laverton",
+          "state": "VIC",
+          "timezone": "Australia/Melbourne",
+          "postcode": {
+            "name": null,
+            "description": null
+          },
+          "type": "bom_stn",
+          "distance": 21551.988,
+          "feature_code": "bom_stn",
+          "is_alpine": false
+        },
+        {
+          "elevation": 12.1,
+          "id": "86077",
+          "coordinate": {
+            "longitude": 145.0962,
+            "latitude": -37.98
+          },
+          "gridcells": {
+            "forecast": {
+              "x": 555,
+              "y": 140
+            }
+          },
+          "name": "Moorabbin Airport",
+          "state": "VIC",
+          "timezone": "Australia/Melbourne",
+          "postcode": {
+            "name": null,
+            "description": null
+          },
+          "type": "bom_stn",
+          "distance": 23993.85,
+          "feature_code": "bom_stn",
+          "is_alpine": false
+        },
+        {
+          "elevation": 3.13,
+          "id": "87185",
+          "coordinate": {
+            "longitude": 144.7566,
+            "latitude": -37.9273
+          },
+          "gridcells": {
+            "forecast": {
+              "x": 550,
+              "y": 141
+            }
+          },
+          "name": "Point Cook",
+          "state": "VIC",
+          "timezone": "Australia/Melbourne",
+          "postcode": {
+            "name": null,
+            "description": null
+          },
+          "type": "bom_stn",
+          "distance": 25570.2,
+          "feature_code": "bom_stn",
+          "is_alpine": false
+        },
+        {
+          "elevation": 512.9,
+          "id": "86266",
+          "coordinate": {
+            "longitude": 145.3497,
+            "latitude": -37.8748
+          },
+          "gridcells": {
+            "forecast": {
+              "x": 560,
+              "y": 143
+            }
+          },
+          "name": "Ferny Creek",
+          "state": "VIC",
+          "timezone": "Australia/Melbourne",
+          "postcode": {
+            "name": null,
+            "description": null
+          },
+          "type": "bom_stn",
+          "distance": 33714.66,
+          "feature_code": "bom_stn",
+          "is_alpine": false
+        },
+        {
+          "elevation": 83.0,
+          "id": "86383",
+          "coordinate": {
+            "longitude": 145.4092,
+            "latitude": -37.7239
+          },
+          "gridcells": {
+            "forecast": {
+              "x": 561,
+              "y": 146
+            }
+          },
+          "name": "Coldstream",
+          "state": "VIC",
+          "timezone": "Australia/Melbourne",
+          "postcode": {
+            "name": null,
+            "description": null
+          },
+          "type": "bom_stn",
+          "distance": 37987.066,
+          "feature_code": "bom_stn",
+          "is_alpine": false
+        },
+        {
+          "elevation": 6.0,
+          "id": "86371",
+          "coordinate": {
+            "longitude": 145.1152,
+            "latitude": -38.148
+          },
+          "gridcells": {
+            "forecast": {
+              "x": 556,
+              "y": 137
+            }
+          },
+          "name": "Frankston Beach",
+          "state": "VIC",
+          "timezone": "Australia/Melbourne",
+          "postcode": {
+            "name": null,
+            "description": null
+          },
+          "type": "bom_stn",
+          "distance": 42155.895,
+          "feature_code": "bom_stn",
+          "is_alpine": false
+        },
+        {
+          "elevation": 58.47,
+          "id": "86388",
+          "coordinate": {
+            "longitude": 145.1615,
+            "latitude": -38.1517
+          },
+          "gridcells": {
+            "forecast": {
+              "x": 556,
+              "y": 137
+            }
+          },
+          "name": "Frankston (Ballam Park)",
+          "state": "VIC",
+          "timezone": "Australia/Melbourne",
+          "postcode": {
+            "name": null,
+            "description": null
+          },
+          "type": "bom_stn",
+          "distance": 43825.676,
+          "feature_code": "bom_stn",
+          "is_alpine": false
+        }
+      ],
+      "national_landscape": null,
+      "capital_area": {
+        "name": "2GMEL",
+        "description": "Greater Melbourne"
+      },
+      "post_code": {
+        "name": "3068",
+        "description": null
+      },
+      "suburb": {
+        "name": "20919",
+        "description": "Fitzroy North"
+      },
+      "lga": {
+        "name": "27350",
+        "description": "Yarra (C)"
+      },
+      "state": {
+        "abbrev": "VIC",
+        "name": "VICTORIA",
+        "aac": "VIC_ST001"
+      },
+      "country": {
+        "aac": "AUS_CO001",
+        "name": "Australia"
+      },
+      "locality_fcst": {
+        "aac": "VIC_PT042",
+        "description": "Melbourne"
+      },
+      "precis_fcst": {
+        "aac": "VIC_PT042",
+        "description": "Melbourne"
+      },
+      "tsunami_warn": {
+        "aac": "VIC_TW002",
+        "description": "Central Coast"
+      }
+    },
+    "feature_code": "place",
+    "is_alpine": false
+  }
+}

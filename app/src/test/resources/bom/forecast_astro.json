@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "local_timezone": "Australia/Melbourne"
+  },
+  "fcst": {
+    "daily": [
+      {
+        "date_utc": "2026-12-11T13:00:00Z",
+        "astro": {
+          "sunrise_utc": "2026-12-11T18:51:38Z",
+          "sunset_utc": "2026-12-12T09:35:59Z"
+        }
+      },
+      {
+        "date_utc": "2026-12-12T13:00:00Z",
+        "astro": {
+          "sunrise_utc": "2026-12-12T18:51:48Z",
+          "sunset_utc": "2026-12-13T09:36:44Z"
+        }
+      },
+      {
+        "date_utc": "2026-12-13T13:00:00Z",
+        "astro": {
+          "sunrise_utc": "2026-12-13T18:52:00Z",
+          "sunset_utc": "2026-12-14T09:37:27Z"
+        }
+      },
+      {
+        "date_utc": "2026-12-14T13:00:00Z",
+        "astro": {
+          "sunrise_utc": "2026-12-14T18:52:15Z",
+          "sunset_utc": "2026-12-15T09:38:08Z"
+        }
+      },
+      {
+        "date_utc": "2026-12-15T13:00:00Z",
+        "astro": {
+          "sunrise_utc": "2026-12-15T18:52:31Z",
+          "sunset_utc": "2026-12-16T09:38:48Z"
+        }
+      },
+      {
+        "date_utc": "2026-12-16T13:00:00Z",
+        "astro": {
+          "sunrise_utc": "2026-12-16T18:52:50Z",
+          "sunset_utc": "2026-12-17T09:39:27Z"
+        }
+      },
+      {
+        "date_utc": "2026-12-17T13:00:00Z",
+        "astro": {
+          "sunrise_utc": "2026-12-17T18:53:10Z",
+          "sunset_utc": "2026-12-18T09:40:04Z"
+        }
+      },
+      {
+        "date_utc": "2026-12-18T13:00:00Z",
+        "astro": {
+          "sunrise_utc": "2026-12-18T18:53:33Z",
+          "sunset_utc": "2026-12-19T09:40:39Z"
+        }
+      }
+    ]
+  }
+}

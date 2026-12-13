@@ -1,0 +1,162 @@
+{
+  "candidates": [
+    {
+      "id": "o2089501965",
+      "coordinate": {
+        "longitude": 144.979261,
+        "latitude": -37.801038
+      },
+      "gridcells": {
+        "forecast": {
+          "x": 553,
+          "y": 144
+        }
+      },
+      "name": "Fitzroy",
+      "state": "VIC",
+      "postcode": {
+        "name": "3065",
+        "description": null
+      },
+      "timezone": "Australia/Melbourne",
+      "type": "place",
+      "feature_code": "place",
+      "is_alpine": false
+    },
+    {
+      "id": "o250736012",
+      "coordinate": {
+        "longitude": 138.591314,
+        "latitude": -34.896922
+      },
+      "gridcells": {
+        "forecast": {
+          "x": 446,
+          "y": 202
+        }
+      },
+      "name": "Fitzroy",
+      "state": "SA",
+      "postcode": {
+        "name": "5082",
+        "description": null
+      },
+      "timezone": "Australia/Adelaide",
+      "type": "place",
+      "feature_code": "place",
+      "is_alpine": false
+    },
+    {
+      "id": "3093",
+      "coordinate": {
+        "longitude": 125.5619,
+        "latitude": -18.1814
+      },
+      "gridcells": {
+        "forecast": {
+          "x": 228,
+          "y": 536
+        }
+      },
+      "name": "Fitzroy Crossing",
+      "state": "WA",
+      "timezone": "Australia/Perth",
+      "type": "bom_stn",
+      "feature_code": "bom_stn",
+      "is_alpine": false
+    },
+    {
+      "id": "bwa_pt027",
+      "coordinate": {
+        "longitude": 125.5619,
+        "latitude": -18.1814
+      },
+      "gridcells": {
+        "forecast": {
+          "x": 228,
+          "y": 536
+        }
+      },
+      "name": "Fitzroy Crossing",
+      "state": "WA",
+      "postcode": {
+        "name": "6765",
+        "description": null
+      },
+      "timezone": "Australia/Perth",
+      "type": "place",
+      "feature_code": "place",
+      "is_alpine": false
+    },
+    {
+      "id": "o6042482272",
+      "coordinate": {
+        "longitude": 150.453014,
+        "latitude": -34.655207
+      },
+      "gridcells": {
+        "forecast": {
+          "x": 645,
+          "y": 207
+        }
+      },
+      "name": "Fitzroy Falls",
+      "state": "NSW",
+      "postcode": {
+        "name": "2577",
+        "description": null
+      },
+      "timezone": "Australia/Sydney",
+      "type": "place",
+      "feature_code": "place",
+      "is_alpine": false
+    },
+    {
+      "id": "o10560895322",
+      "coordinate": {
+        "longitude": 145.990001,
+        "latitude": -16.929881
+      },
+      "gridcells": {
+        "forecast": {
+          "x": 570,
+          "y": 561
+        }
+      },
+      "name": "Fitzroy Island",
+      "state": "QLD",
+      "postcode": {
+        "name": "4871",
+        "description": null
+      },
+      "timezone": "Australia/Brisbane",
+      "type": "place",
+      "feature_code": "place",
+      "is_alpine": false
+    },
+    {
+      "id": "o246581746",
+      "coordinate": {
+        "longitude": 144.983707,
+        "latitude": -37.783332
+      },
+      "gridcells": {
+        "forecast": {
+          "x": 553,
+          "y": 144
+        }
+      },
+      "name": "Fitzroy North",
+      "state": "VIC",
+      "postcode": {
+        "name": "3068",
+        "description": null
+      },
+      "timezone": "Australia/Melbourne",
+      "type": "place",
+      "feature_code": "place",
+      "is_alpine": false
+    }
+  ],
+  "total_count": 7
+}

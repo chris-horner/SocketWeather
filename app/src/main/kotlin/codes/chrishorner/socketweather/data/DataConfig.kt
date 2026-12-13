@@ -17,7 +17,7 @@ import java.time.ZoneId
 
 object DataConfig {
 
-  const val API_ENDPOINT = "https://api.weather.bom.gov.au/v1/"
+  const val API_ENDPOINT = "https://api.bom.gov.au/apikey/v1/"
   const val USER_AGENT_HEADER = "User-Agent"
   const val USER_AGENT =
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/74.0.3729.169 Safari/537.36"
@@ -49,7 +49,8 @@ object DataConfig {
 
   /**
    * BOM sometimes sends down completely invalid objects in lists. This factory creates
-   * adapters that skip invalid elements.
+   * adapters that skip invalid elements (and null elements). The adapters are null-safe, so
+   * nullable list properties accept a JSON `null`.
    */
   private object SkipBadElementsListAdapterFactory : JsonAdapter.Factory {
 
@@ -60,7 +61,7 @@ object DataConfig {
 
       val elementType = Types.collectionElementType(type, List::class.java)
       val elementAdapter = moshi.adapter<Any>(elementType)
-      return SkipBadElementsListAdapter(elementAdapter)
+      return SkipBadElementsListAdapter(elementAdapter).nullSafe()
     }
 
     private class SkipBadElementsListAdapter(
@@ -73,7 +74,7 @@ object DataConfig {
         while (reader.hasNext()) {
           try {
             val peeked = reader.peekJson()
-            result += elementAdapter.fromJson(peeked)!!
+            elementAdapter.fromJson(peeked)?.let { result += it }
           } catch (ignored: JsonDataException) {
             // Skip bad element.
           }

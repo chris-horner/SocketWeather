@@ -186,7 +186,7 @@ class HomePresenter(
         formattedChanceOfRain = strings.formatPercent(dateForecast.rain.chance),
         iconDescriptor = dateForecast.icon_descriptor,
         lowTemperature = dateForecast.temp_min?.let { strings.formatDegrees(it) } ?: "--",
-        highTemperature = strings.formatDegrees(dateForecast.temp_max)
+        highTemperature = dateForecast.temp_max?.let { strings.formatDegrees(it) } ?: "--"
       )
     }
 
@@ -210,7 +210,7 @@ class HomePresenter(
       lowTemperature = strings.formatDegrees(lowTemp),
       feelsLikeTemperature = tempFeelsLike?.let { strings.formatDegrees(it) } ?: "--",
       humidityPercent = humidity?.let { strings.formatPercent(it) },
-      windSpeed = strings.get(R.string.home_wind, wind.speed_kilometre),
+      windSpeed = wind?.let { strings.get(R.string.home_wind, it.speed_kilometre) },
       uvWarningTimes = uvWarningTimes,
       rainChance = strings.formatPercent(todayForecast.rain.chance),
       description = todayForecast.extended_text ?: todayForecast.short_text,

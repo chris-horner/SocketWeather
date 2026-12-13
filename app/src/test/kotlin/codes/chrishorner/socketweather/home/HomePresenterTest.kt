@@ -9,6 +9,8 @@ import codes.chrishorner.socketweather.data.ForecastLoader.State
 import codes.chrishorner.socketweather.data.Location
 import codes.chrishorner.socketweather.data.LocationSelection
 import codes.chrishorner.socketweather.data.Settings
+import codes.chrishorner.socketweather.data.astroAt
+import codes.chrishorner.socketweather.data.buildForecast
 import codes.chrishorner.socketweather.data.update
 import codes.chrishorner.socketweather.rain_radar.RainRadarScreen
 import codes.chrishorner.socketweather.test.DefaultLocaleRule
@@ -276,26 +278,19 @@ class HomePresenterTest {
   }
 
   private suspend fun generateFakeForecast(location: Location): Forecast {
+    val x = location.forecastGridX
+    val y = location.forecastGridY
+    val timezone = location.timezone.id
 
-    val observations = fakeApi.getObservations(location.geohash)
-    val dateForecasts = fakeApi.getDateForecasts(location.geohash)
-    val hourlyForecasts = fakeApi.getHourlyForecasts(location.geohash)
-    val todayForecast = dateForecasts[0]
-
-    return Forecast(
-      updateTime = clock.instant(),
+    return buildForecast(
       location = location,
-      iconDescriptor = todayForecast.icon_descriptor,
-      night = todayForecast.now!!.is_night,
-      currentTemp = observations.temp,
-      tempFeelsLike = observations.temp_feels_like,
-      humidity = observations.humidity,
-      wind = observations.wind,
-      highTemp = todayForecast.temp_max,
-      lowTemp = todayForecast.temp_min!!,
-      todayForecast = todayForecast,
-      hourlyForecasts = hourlyForecasts,
-      upcomingForecasts = dateForecasts,
+      observations = fakeApi.latestObservations(location.stationId),
+      daily = fakeApi.dailyForecast(x, y, timezone),
+      threeHourly = fakeApi.threeHourlyForecast(x, y, timezone),
+      oneHourly = fakeApi.oneHourlyForecast(x, y, timezone),
+      astro = fakeApi.astroAt(location.latitude, location.longitude),
+      texts = fakeApi.texts(location.localityAac, timezone),
+      now = clock.instant(),
     )
   }
 }

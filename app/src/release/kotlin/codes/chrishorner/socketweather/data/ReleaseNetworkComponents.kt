@@ -16,7 +16,6 @@ class ReleaseNetworkComponents(apiEndpoint: String, moshi: Moshi) : NetworkCompo
         .addNetworkInterceptor(UserAgentInterceptor())
         .build()
     )
-    .addConverterFactory(EnvelopeConverter)
     .addConverterFactory(MoshiConverterFactory.create(moshi))
     .build()
     .create()

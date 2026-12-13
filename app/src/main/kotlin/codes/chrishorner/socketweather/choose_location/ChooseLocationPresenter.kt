@@ -30,6 +30,8 @@ import codes.chrishorner.socketweather.data.LocationSelection
 import codes.chrishorner.socketweather.data.SearchResult
 import codes.chrishorner.socketweather.data.Store
 import codes.chrishorner.socketweather.data.WeatherApi
+import codes.chrishorner.socketweather.data.toLocation
+import codes.chrishorner.socketweather.data.toSearchResults
 import codes.chrishorner.socketweather.data.update
 import codes.chrishorner.socketweather.home.HomeScreen
 import codes.chrishorner.socketweather.util.CollectEffect
@@ -83,7 +85,7 @@ class ChooseLocationPresenter(
 
     delay(300)
     val results = try {
-      api.searchForLocation(query)
+      api.searchForPlace(query).toSearchResults()
     } catch (e: Exception) {
       Timber.e(e, "Search failed with query %s", query)
       null
@@ -100,7 +102,7 @@ class ChooseLocationPresenter(
     state.update { it.copy(loadingStatus = Submitting) }
 
     try {
-      val location = api.getLocation(result.geohash)
+      val location = api.placeDetails(result.id).toLocation()
       val selection = LocationSelection.Static(location)
       savedSelections.update { it + selection }
       currentSelection.set(selection)

@@ -39,14 +39,14 @@ sealed class HomeEvent {
 }
 
 data class FormattedConditions(
-  val iconDescriptor: String,
+  val iconDescriptor: String?,
   val isNight: Boolean,
   val currentTemperature: String,
   val highTemperature: String,
   val lowTemperature: String,
   val feelsLikeTemperature: String,
   val humidityPercent: String?,
-  val windSpeed: String,
+  val windSpeed: String?,
   val uvWarningTimes: String?,
   val rainChance: String?,
   val description: String?,
@@ -66,7 +66,7 @@ data class UpcomingForecast(
   val day: String,
   val percentChanceOfRain: Int,
   val formattedChanceOfRain: String,
-  val iconDescriptor: String,
+  val iconDescriptor: String?,
   val lowTemperature: String,
   val highTemperature: String,
 )

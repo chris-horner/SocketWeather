@@ -1,607 +1,288 @@
 package codes.chrishorner.socketweather.data
 
-import codes.chrishorner.socketweather.data.Rain.Amount
+import codes.chrishorner.socketweather.data.ApiGridCells.GridCell
 import retrofit2.mock.BehaviorDelegate
 import retrofit2.mock.MockRetrofit
 import retrofit2.mock.create
 import java.time.Duration
+import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.LocalTime
-import java.time.Period
 import java.time.ZoneId
-import java.time.ZoneOffset
+import java.time.temporal.ChronoUnit
+import kotlin.math.PI
+import kotlin.math.sin
 
+/**
+ * Offline stand-in for [WeatherApi]. Values are based on real responses for Fitzroy, VIC, and
+ * all times are generated relative to now.
+ */
 class MockWeatherApi(mockRetrofit: MockRetrofit) : WeatherApi {
 
   private val delegate: BehaviorDelegate<WeatherApi> = mockRetrofit.create()
 
-  override suspend fun searchForLocation(query: String): List<SearchResult> {
-    return delegate.returningResponse(listOf(searchResult)).searchForLocation(query)
+  override suspend fun searchForPlace(name: String): PlaceSearchResponse {
+    return delegate.returningResponse(placeSearchResponse).searchForPlace(name)
   }
 
-  override suspend fun getLocation(geohash: String): Location {
-    return delegate.returningResponse(location).getLocation(geohash)
+  override suspend fun placeDetails(id: String): PlaceResponse {
+    return delegate.returningResponse(PlaceResponse(place(includeState = false))).placeDetails(id)
   }
 
-  override suspend fun getObservations(geohash: String): CurrentObservations {
-    return delegate.returningResponse(currentObservations).getObservations(geohash)
+  @OptIn(RawCoordinateEndpoint::class)
+  override suspend fun searchByCoordinate(coordinate: String): PlaceResponse {
+    return delegate.returningResponse(PlaceResponse(place(includeState = true))).searchByCoordinate(coordinate)
   }
 
-  override suspend fun getDateForecasts(geohash: String): List<DateForecast> {
-    return delegate.returningResponse(generateDateForecasts()).getDateForecasts(geohash)
+  override suspend fun latestObservations(stationId: String): ObservationsResponse {
+    return delegate.returningResponse(observations).latestObservations(stationId)
   }
 
-  override suspend fun getHourlyForecasts(geohash: String): List<HourlyForecast> {
-    return delegate.returningResponse(generateHourlyForecasts()).getHourlyForecasts(geohash)
+  override suspend fun dailyForecast(x: Int, y: Int, timezone: String): DailyForecastResponse {
+    return delegate.returningResponse(generateDaily(ZoneId.of(timezone))).dailyForecast(x, y, timezone)
+  }
+
+  override suspend fun threeHourlyForecast(x: Int, y: Int, timezone: String): ThreeHourlyForecastResponse {
+    return delegate.returningResponse(generateThreeHourly(ZoneId.of(timezone))).threeHourlyForecast(x, y, timezone)
+  }
+
+  override suspend fun oneHourlyForecast(x: Int, y: Int, timezone: String): OneHourlyForecastResponse {
+    return delegate.returningResponse(generateOneHourly(ZoneId.of(timezone))).oneHourlyForecast(x, y, timezone)
+  }
+
+  @OptIn(RawCoordinateEndpoint::class)
+  override suspend fun astro(lon: String, lat: String): AstroResponse {
+    return delegate.returningResponse(generateAstro(zone)).astro(lon, lat)
+  }
+
+  override suspend fun texts(aac: String, timezone: String): TextsResponse {
+    return delegate.returningResponse(generateTexts(ZoneId.of(timezone))).texts(aac, timezone)
   }
 
   private companion object MockData {
 
-    val searchResult = SearchResult(
-      id = "Fakezroy-r1r0gnd",
-      geohash = "r1r0gnd",
+    val zone: ZoneId = ZoneId.of("Australia/Melbourne")
+
+    val placeSearchResponse = PlaceSearchResponse(
+      candidates = listOf(
+        PlaceSearchResponse.Candidate(
+          id = "o2089501965",
+          name = "Fakezroy",
+          state = "VIC",
+          postcode = PlaceSearchResponse.Postcode("3065"),
+          type = "place",
+        ),
+        PlaceSearchResponse.Candidate(
+          id = "3093",
+          name = "Fakezroy Crossing",
+          state = "WA",
+          postcode = null,
+          type = "bom_stn",
+        ),
+        PlaceSearchResponse.Candidate(
+          id = "o250736012",
+          name = "Fakezroy",
+          state = "SA",
+          postcode = PlaceSearchResponse.Postcode("5082"),
+          type = "place",
+        ),
+      )
+    )
+
+    fun place(includeState: Boolean) = Place(
+      id = "o2089501965",
       name = "Fakezroy",
-      postcode = "3065",
-      state = "VIC"
+      state = if (includeState) "VIC" else null,
+      coordinate = ApiCoordinate(latitude = -37.801038, longitude = 144.979261),
+      timezone = zone.id,
+      gridcells = ApiGridCells(GridCell(x = 553, y = 144)),
+      location_hierarchy = Place.LocationHierarchy(
+        nearest = Place.Station("86338"),
+        nearby = listOf(Place.Station("86038"), Place.Station("86068")),
+        locality_fcst = Place.Area("VIC_PT042"),
+        state = Place.State("VIC"),
+      ),
     )
 
-    val location = Location(
-      id = "Fakezroy-r1r0gnd",
-      geohash = "r1r0gnd",
-      name = "Fakezroy",
-      state = "VIC",
-      latitude = -37.80052185058594,
-      longitude = 144.97901916503906,
-      timezone = ZoneId.of("Australia/Melbourne")
+    val observations = ObservationsResponse(
+      obs = ObservationsResponse.Observations(
+        temp = ObservationsResponse.Temp(
+          dry_bulb_1min_cel = 17.0,
+          apparent_1min_cel = 15.8,
+          rel_hum_percent = 98.0,
+          dry_bulb_min_cel = 12.4,
+          dry_bulb_max_cel = 19.2,
+        ),
+        wind = ObservationsResponse.Wind(speed_10m_mps = 0.833, dirn_10m_ord = "NW"),
+      )
     )
 
-    val currentObservations = CurrentObservations(
-      temp = 17f,
-      temp_feels_like = 15.8f,
-      humidity = 98,
-      wind = Wind(speed_kilometre = 3, direction = "NW"),
-      station = Station(name = "Melbourne (Olympic Park)")
+    private class MockDay(
+      val max: Double?,
+      val min: Double?,
+      val rainChance: Double?,
+      val iconCode: Int?,
+      val uv: Double?,
+      val shortText: String?,
+      val longText: String?,
     )
 
-    fun generateDateForecasts(): List<DateForecast> {
-      val firstDayInstant = LocalDate.now().atTime(0, 0).toInstant(ZoneOffset.UTC)
-      val isNight = LocalTime.now().isAfter(LocalTime.of(20, 0)) && LocalTime.now().isBefore(LocalTime.of(6, 0))
-      return listOf(
-        DateForecast(
-          date = firstDayInstant,
-          temp_min = null,
-          temp_max = 22,
-          extended_text = "Partly cloudy. Areas of haze. Winds southerly 20 to 30 km/h decreasing to 15 to 20 km/h in the evening.",
-          short_text = "Hazy.",
-          icon_descriptor = "hazy",
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          uv = Uv(
-            max_index = 13,
-            start_time = LocalDate.now().atTime(6, 10).toInstant(ZoneOffset.UTC),
-            end_time = LocalDate.now().plusDays(1).atTime(21, 40).toInstant(ZoneOffset.UTC)
-          ),
-          now = CurrentInformation(
-            is_night = isNight,
-            now_label = "Overnight Min",
-            later_label = "Tomorrow's Max",
-            temp_now = 14,
-            temp_later = 27
+    private val days = listOf(
+      MockDay(
+        max = 22.4, min = 13.6, rainChance = 4.0, iconCode = 6, uv = 12.99379,
+        shortText = "Hazy.",
+        longText = "Partly cloudy. Areas of haze. Winds southerly 20 to 30 km/h decreasing to 15 to 20 km/h in the evening.",
+      ),
+      MockDay(
+        max = 27.1, min = 14.2, rainChance = 2.0, iconCode = 6, uv = 13.57312,
+        shortText = "Hazy.",
+        longText = "Mostly sunny. The chance of fog about the outer southeast suburbs in the early morning. Areas of haze. Winds southerly 15 to 20 km/h increasing to 25 km/h before turning east to southeasterly 15 to 20 km/h during the day.",
+      ),
+      MockDay(
+        max = 28.3, min = 15.0, rainChance = 8.0, iconCode = 3, uv = 13.18252,
+        shortText = "Partly cloudy.",
+        longText = "Mostly sunny. The chance of fog in the early morning, mainly over the western suburbs. Light winds becoming southerly 20 to 30 km/h in the early afternoon.",
+      ),
+      MockDay(
+        max = 23.2, min = 15.4, rainChance = 12.0, iconCode = 4, uv = 12.8864,
+        shortText = "Cloudy.",
+        longText = "Cloudy. Winds southerly 15 to 25 km/h.",
+      ),
+      MockDay(
+        max = 26.0, min = 13.1, rainChance = 3.0, iconCode = 1, uv = null,
+        shortText = "Sunny.",
+        longText = "Sunny. Winds southerly 15 to 20 km/h becoming light during the evening.",
+      ),
+      MockDay(
+        max = 37.2, min = 14.4, rainChance = 17.0, iconCode = 3, uv = null,
+        shortText = "Hot. Mostly sunny.",
+        longText = "Hot and mostly sunny. Light winds becoming north to northwesterly 15 to 20 km/h during the morning.",
+      ),
+      MockDay(
+        max = 39.6, min = 24.3, rainChance = 62.0, iconCode = 16, uv = null,
+        shortText = "Hot. Possible storm.",
+        longText = "Very hot. Partly cloudy. Medium (60%) chance of showers, most likely later in the day. The chance of a thunderstorm. Winds northerly 25 to 40 km/h shifting cooler southwesterly 20 to 30 km/h later in the day.",
+      ),
+      // Like the real API, the last day is sparse and has no text forecast. The app drops it.
+      MockDay(
+        max = null, min = 18.7, rainChance = null, iconCode = null, uv = null,
+        shortText = null,
+        longText = null,
+      ),
+    )
+
+    /** Icon codes and rain chances cycled through by the 3-hourly forecast. */
+    private val threeHourlyPattern = listOf(
+      1 to 1.0, 3 to 4.0, 3 to 13.0, 11 to 33.0, 17 to 52.0, 8 to 38.0, 3 to 11.0, 2 to 3.0,
+      2 to 1.0, 1 to 0.0, 4 to 7.0, 12 to 71.0, 18 to 84.0, 11 to 45.0, 6 to 6.0, 2 to 2.0,
+    )
+
+    private fun localMidnight(zone: ZoneId, plusDays: Long): Instant {
+      return LocalDate.now(zone).plusDays(plusDays).atStartOfDay(zone).toInstant()
+    }
+
+    private fun localTime(zone: ZoneId, plusDays: Long, time: LocalTime): Instant {
+      return LocalDate.now(zone).plusDays(plusDays).atTime(time).atZone(zone).toInstant()
+    }
+
+    fun generateDaily(zone: ZoneId) = DailyForecastResponse(
+      fcst = DailyForecastResponse.Fcst(
+        daily = days.mapIndexed { index, day ->
+          val dayIndex = index.toLong()
+          DailyForecastResponse.Day(
+            date_utc = localMidnight(zone, dayIndex),
+            atm = DailyForecastResponse.Atm(
+              DailyForecastResponse.SurfAir(
+                temp_max_cel = day.max,
+                temp_min_cel = day.min,
+                precip = DailyForecastResponse.Precip(day.rainChance),
+                weather = ApiIconWeather(day.iconCode),
+                radiation = DailyForecastResponse.Radiation(
+                  uv_clear_sky_max_code = day.uv,
+                  uv_period_start = day.uv?.let { localTime(zone, dayIndex, LocalTime.of(8, 50)) },
+                  uv_period_end = day.uv?.let { localTime(zone, dayIndex, LocalTime.of(17, 40)) },
+                ),
+              )
+            ),
           )
-        ),
-        DateForecast(
-          date = firstDayInstant.plus(Period.ofDays(1)),
-          temp_min = 14,
-          temp_max = 27,
-          extended_text = "Mostly sunny. The chance of fog about the outer southeast suburbs in the early morning. Areas of haze. Winds southerly 15 to 20 km/h increasing to 25 km/h before turning east to southeasterly 15 to 20 km/h during the day.",
-          short_text = "Hazy.",
-          icon_descriptor = "hazy",
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          uv = Uv(
-            max_index = 14,
-            start_time = LocalDate.now().plusDays(1).atTime(6, 10).toInstant(ZoneOffset.UTC),
-            end_time = LocalDate.now().plusDays(2).atTime(21, 30).toInstant(ZoneOffset.UTC)
+        }
+      )
+    )
+
+    fun generateTexts(zone: ZoneId) = TextsResponse(
+      fcst = TextsResponse.Fcst(
+        daily = days.mapIndexedNotNull { index, day ->
+          if (day.shortText == null && day.longText == null) return@mapIndexedNotNull null
+          TextsResponse.Day(
+            date_utc = localMidnight(zone, index.toLong()),
+            atm = TextsResponse.Atm(
+              TextsResponse.SurfAir(TextsResponse.Weather(locality_text = day.longText, precis_text = day.shortText))
+            ),
           )
-        ),
-        DateForecast(
-          date = firstDayInstant.plus(Period.ofDays(2)),
-          temp_min = 15,
-          temp_max = 28,
-          extended_text = "Mostly sunny. The chance of fog in the early morning, mainly over the western suburbs. Areas of haze in the morning and afternoon. Light winds becoming southerly 20 to 30 km/h in the early afternoon.",
-          short_text = "Hazy at times.",
-          icon_descriptor = "hazy",
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          uv = Uv(
-            max_index = 14,
-            start_time = LocalDate.now().plusDays(2).atTime(6, 10).toInstant(ZoneOffset.UTC),
-            end_time = LocalDate.now().plusDays(3).atTime(21, 30).toInstant(ZoneOffset.UTC)
+        }
+      )
+    )
+
+    fun generateAstro(zone: ZoneId) = AstroResponse(
+      fcst = AstroResponse.Fcst(
+        daily = days.indices.map { index ->
+          val dayIndex = index.toLong()
+          AstroResponse.Day(
+            date_utc = localMidnight(zone, dayIndex),
+            astro = AstroResponse.Astro(
+              sunrise_utc = localTime(zone, dayIndex, LocalTime.of(6, 0)),
+              sunset_utc = localTime(zone, dayIndex, LocalTime.of(20, 30)),
+            ),
           )
-        ),
-        DateForecast(
-          date = firstDayInstant.plus(Period.ofDays(3)),
-          temp_min = 15,
-          temp_max = 23,
-          extended_text = "Partly cloudy. Winds southerly 15 to 25 km/h.",
-          short_text = "Partly cloudy.",
-          icon_descriptor = "mostly_sunny",
-          rain = Rain(Amount(0f, null, "mm"), chance = 5),
-          uv = Uv(
-            max_index = 14,
-            start_time = LocalDate.now().plusDays(3).atTime(6, 10).toInstant(ZoneOffset.UTC),
-            end_time = LocalDate.now().plusDays(4).atTime(21, 30).toInstant(ZoneOffset.UTC)
-          )
-        ),
-        DateForecast(
-          date = firstDayInstant.plus(Period.ofDays(4)),
-          temp_min = 13,
-          temp_max = 26,
-          extended_text = "Mostly sunny. Winds southerly 15 to 20 km/h becoming light during the evening.",
-          short_text = "Mostly sunny.",
-          icon_descriptor = "mostly_sunny",
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          uv = Uv(
-            max_index = null,
-            start_time = null,
-            end_time = null
-          )
-        ),
-        DateForecast(
-          date = firstDayInstant.plus(Period.ofDays(5)),
-          temp_min = 14,
-          temp_max = 37,
-          extended_text = "Hot and mostly sunny. Light winds becoming north to northwesterly 15 to 20 km/h during the morning.",
-          short_text = "Mostly sunny.",
-          icon_descriptor = "mostly_sunny",
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          uv = Uv(
-            max_index = null,
-            start_time = null,
-            end_time = null
-          )
-        ),
-        DateForecast(
-          date = firstDayInstant.plus(Period.ofDays(6)),
-          temp_min = 24,
-          temp_max = 40,
-          extended_text = "Very hot. Partly cloudy. The chance of a thunderstorm with little or no rainfall during the afternoon and evening. Winds northerly 20 to 30 km/h turning northwesterly 25 to 35 km/h during the morning.",
-          short_text = "Hot. Partly cloudy.",
-          icon_descriptor = "mostly_sunny",
-          rain = Rain(Amount(0f, null, "mm"), chance = 10),
-          uv = Uv(
-            max_index = null,
-            start_time = null,
-            end_time = null
-          )
-        ),
-        DateForecast(
-          date = firstDayInstant.plus(Period.ofDays(7)),
-          temp_min = 25,
-          temp_max = 41,
-          extended_text = "Hot. Partly cloudy. Medium (60%) chance of showers, most likely later in the day. The chance of a thunderstorm. Winds northerly 25 to 40 km/h shifting cooler southwesterly 20 to 30 km/h later in the day.",
-          short_text = "Hot. Cool change later.",
-          icon_descriptor = "shower",
-          rain = Rain(Amount(0f, 8f, "mm"), chance = 60),
-          uv = Uv(
-            max_index = null,
-            start_time = null,
-            end_time = null
-          )
+        }
+      )
+    )
+
+    fun generateOneHourly(zone: ZoneId): OneHourlyForecastResponse {
+      val start = Instant.now().truncatedTo(ChronoUnit.HOURS).minus(Duration.ofHours(1))
+      val hours = (0 until 168).map { index ->
+        val time = start.plus(Duration.ofHours(index.toLong()))
+        val localHour = time.atZone(zone).hour
+        // Coolest around 3am, warmest around 3pm.
+        val temp = 19.5 + 6.5 * sin(2 * PI * (localHour - 9) / 24)
+        OneHourlyForecastResponse.Hour(
+          time_utc = time,
+          atm = OneHourlyForecastResponse.Atm(OneHourlyForecastResponse.SurfAir(temp_cel = temp)),
         )
+      }
+      return OneHourlyForecastResponse(
+        fcst = hours
+          .groupBy { it.time_utc!!.atZone(zone).toLocalDate() }
+          .values
+          .map { OneHourlyForecastResponse.Day(it) }
       )
     }
 
-    fun generateHourlyForecasts(): List<HourlyForecast> {
-      val zoneOffset = ZoneId.systemDefault().rules.getOffset(LocalDateTime.now())
-      val startingInstant = LocalDate.now().atTime(0, 9).toInstant(zoneOffset)
-      return listOf(
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 17,
-          wind = Wind(speed_kilometre = 17, direction = "E"),
-          icon_descriptor = "mostly_sunny",
-          time = startingInstant,
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 17,
-          wind = Wind(speed_kilometre = 17, direction = "E"),
-          icon_descriptor = "mostly_sunny",
-          time = startingInstant,
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 17,
-          wind = Wind(speed_kilometre = 17, direction = "E"),
-          icon_descriptor = "mostly_sunny",
-          time = startingInstant,
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(2f, 5f, "mm"), chance = 90),
-          temp = 15,
-          wind = Wind(speed_kilometre = 17, direction = "E"),
-          icon_descriptor = "shower",
-          time = startingInstant.plus(Duration.ofHours(3)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(2f, 5f, "mm"), chance = 90),
-          temp = 15,
-          wind = Wind(speed_kilometre = 17, direction = "E"),
-          icon_descriptor = "shower",
-          time = startingInstant.plus(Duration.ofHours(3)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(2f, 5f, "mm"), chance = 90),
-          temp = 15,
-          wind = Wind(speed_kilometre = 17, direction = "E"),
-          icon_descriptor = "shower",
-          time = startingInstant.plus(Duration.ofHours(3)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(3f, 6f, "mm"), chance = 50),
-          temp = 15,
-          wind = Wind(speed_kilometre = 19, direction = "E"),
-          icon_descriptor = "shower",
-          time = startingInstant.plus(Duration.ofHours(6)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(3f, 6f, "mm"), chance = 50),
-          temp = 15,
-          wind = Wind(speed_kilometre = 19, direction = "E"),
-          icon_descriptor = "shower",
-          time = startingInstant.plus(Duration.ofHours(6)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(3f, 6f, "mm"), chance = 50),
-          temp = 15,
-          wind = Wind(speed_kilometre = 19, direction = "E"),
-          icon_descriptor = "shower",
-          time = startingInstant.plus(Duration.ofHours(6)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 14,
-          wind = Wind(speed_kilometre = 19, direction = "ENE"),
-          icon_descriptor = "mostly_sunny",
-          time = startingInstant.plus(Duration.ofHours(6)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 14,
-          wind = Wind(speed_kilometre = 19, direction = "ENE"),
-          icon_descriptor = "mostly_sunny",
-          time = startingInstant.plus(Duration.ofHours(6)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 14,
-          wind = Wind(speed_kilometre = 19, direction = "ENE"),
-          icon_descriptor = "mostly_sunny",
-          time = startingInstant.plus(Duration.ofHours(6)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 15,
-          wind = Wind(speed_kilometre = 11, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(12)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 15,
-          wind = Wind(speed_kilometre = 11, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(12)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 15,
-          wind = Wind(speed_kilometre = 11, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(12)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 22,
-          wind = Wind(speed_kilometre = 11, direction = "E"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(15)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 22,
-          wind = Wind(speed_kilometre = 11, direction = "E"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(15)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 22,
-          wind = Wind(speed_kilometre = 11, direction = "E"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(15)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 27,
-          wind = Wind(speed_kilometre = 9, direction = "E"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(18)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 27,
-          wind = Wind(speed_kilometre = 9, direction = "E"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(18)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 27,
-          wind = Wind(speed_kilometre = 9, direction = "E"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(18)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(1f, 2f, "mm"), chance = 60),
-          temp = 28,
-          wind = Wind(speed_kilometre = 9, direction = "E"),
-          icon_descriptor = "shower",
-          time = startingInstant.plus(Duration.ofHours(21)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(1f, 2f, "mm"), chance = 60),
-          temp = 28,
-          wind = Wind(speed_kilometre = 9, direction = "E"),
-          icon_descriptor = "shower",
-          time = startingInstant.plus(Duration.ofHours(21)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(1f, 2f, "mm"), chance = 60),
-          temp = 28,
-          wind = Wind(speed_kilometre = 9, direction = "E"),
-          icon_descriptor = "shower",
-          time = startingInstant.plus(Duration.ofHours(21)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 25,
-          wind = Wind(speed_kilometre = 13, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(24)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 25,
-          wind = Wind(speed_kilometre = 13, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(24)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 25,
-          wind = Wind(speed_kilometre = 13, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(24)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 20,
-          wind = Wind(speed_kilometre = 17, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(27)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 20,
-          wind = Wind(speed_kilometre = 17, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(27)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 20,
-          wind = Wind(speed_kilometre = 17, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(27)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 17,
-          wind = Wind(speed_kilometre = 20, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(30)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 17,
-          wind = Wind(speed_kilometre = 20, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(30)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 17,
-          wind = Wind(speed_kilometre = 20, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(30)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 15,
-          wind = Wind(speed_kilometre = 20, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(33)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 15,
-          wind = Wind(speed_kilometre = 20, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(33)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 15,
-          wind = Wind(speed_kilometre = 20, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(33)),
-          is_night = true
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 17,
-          wind = Wind(speed_kilometre = 15, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(36)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 17,
-          wind = Wind(speed_kilometre = 15, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(36)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 17,
-          wind = Wind(speed_kilometre = 15, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(36)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 24,
-          wind = Wind(speed_kilometre = 9, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(39)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 24,
-          wind = Wind(speed_kilometre = 9, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(39)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 24,
-          wind = Wind(speed_kilometre = 9, direction = "ENE"),
-          icon_descriptor = "hazy",
-          time = startingInstant.plus(Duration.ofHours(39)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 28,
-          wind = Wind(speed_kilometre = 9, direction = "ENE"),
-          icon_descriptor = "mostly_sunny",
-          time = startingInstant.plus(Duration.ofHours(41)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 28,
-          wind = Wind(speed_kilometre = 9, direction = "ENE"),
-          icon_descriptor = "mostly_sunny",
-          time = startingInstant.plus(Duration.ofHours(41)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 28,
-          wind = Wind(speed_kilometre = 9, direction = "ENE"),
-          icon_descriptor = "mostly_sunny",
-          time = startingInstant.plus(Duration.ofHours(41)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 28,
-          wind = Wind(speed_kilometre = 7, direction = "NE"),
-          icon_descriptor = "sunny",
-          time = startingInstant.plus(Duration.ofHours(44)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 28,
-          wind = Wind(speed_kilometre = 7, direction = "NE"),
-          icon_descriptor = "sunny",
-          time = startingInstant.plus(Duration.ofHours(44)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 28,
-          wind = Wind(speed_kilometre = 7, direction = "NE"),
-          icon_descriptor = "sunny",
-          time = startingInstant.plus(Duration.ofHours(44)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 22,
-          wind = Wind(speed_kilometre = 13, direction = "NE"),
-          icon_descriptor = "sunny",
-          time = startingInstant.plus(Duration.ofHours(47)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 22,
-          wind = Wind(speed_kilometre = 13, direction = "NE"),
-          icon_descriptor = "sunny",
-          time = startingInstant.plus(Duration.ofHours(47)),
-          is_night = false
-        ),
-        HourlyForecast(
-          rain = Rain(Amount(0f, null, "mm"), chance = 0),
-          temp = 22,
-          wind = Wind(speed_kilometre = 13, direction = "NE"),
-          icon_descriptor = "sunny",
-          time = startingInstant.plus(Duration.ofHours(47)),
-          is_night = false
-        ),
+    fun generateThreeHourly(zone: ZoneId): ThreeHourlyForecastResponse {
+      val now = Instant.now()
+      val startOfUtcDay = now.truncatedTo(ChronoUnit.DAYS)
+      val hoursIntoDay = Duration.between(startOfUtcDay, now).toHours()
+      val start = startOfUtcDay.plus(Duration.ofHours(hoursIntoDay - hoursIntoDay % 3))
+
+      val blocks = (0 until 57).map { index ->
+        val blockStart = start.plus(Duration.ofHours(index * 3L))
+        val (iconCode, rainChance) = threeHourlyPattern[index % threeHourlyPattern.size]
+        ThreeHourlyForecastResponse.Block(
+          start_time_utc = blockStart,
+          end_time_utc = blockStart.plus(Duration.ofHours(3)),
+          atm = ThreeHourlyForecastResponse.Atm(
+            ThreeHourlyForecastResponse.SurfAir(
+              precip = ThreeHourlyForecastResponse.Precip(rainChance),
+              weather = ApiIconWeather(iconCode),
+            )
+          ),
+        )
+      }
+      return ThreeHourlyForecastResponse(
+        fcst = blocks
+          .groupBy { it.start_time_utc!!.atZone(zone).toLocalDate() }
+          .values
+          .map { ThreeHourlyForecastResponse.Day(it) }
       )
     }
   }

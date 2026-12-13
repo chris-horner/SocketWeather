@@ -125,47 +125,25 @@ class RealForecastLoader(
 }
 
 private suspend fun loadForecast(api: WeatherApi, clock: Clock, location: Location): Forecast = supervisorScope {
-  // Request observations, date, and hourly forecasts simultaneously.
-  // For whatever reason for _some_ requests require that the `geohash` passed in is the
-  // first 6 characters. Super annoying, but that's the price of an undocumented API.
-  val observationsRequest = async { api.getObservations(location.geohash.take(6)) }
-  val dateForecastsRequest = async { api.getDateForecasts(location.geohash.take(6)) }
-  val hourlyForecastsRequest = async { api.getHourlyForecasts(location.geohash.take(6)) }
-  val observations: CurrentObservations = observationsRequest.await()
-  val dateForecasts: List<DateForecast> = dateForecastsRequest.await()
-  val hourlyForecasts: List<HourlyForecast> = hourlyForecastsRequest.await()
-  val threeHourlyForecasts = hourlyForecasts.filterIndexed { index, _ -> index % 3 == 0 }
+  val x = location.forecastGridX
+  val y = location.forecastGridY
+  val timezone = location.timezone.id
 
-  val currentInfo: CurrentInformation = dateForecasts.getOrNull(0)?.now
-    ?: throw JsonDataException("Invalid dateForecasts. First element must contain a valid 'now' field.")
+  val observations = async { api.latestObservations(location.stationId) }
+  val daily = async { api.dailyForecast(x, y, timezone) }
+  val threeHourly = async { api.threeHourlyForecast(x, y, timezone) }
+  val oneHourly = async { api.oneHourlyForecast(x, y, timezone) }
+  val astro = async { api.astroAt(location.latitude, location.longitude) }
+  val texts = async { api.texts(location.localityAac, timezone) }
 
-  val todayForecast: DateForecast = dateForecasts[0]
-
-  // Determining the lowest temperature for the current time is a bit weird. There's
-  // probably a better way to do this, but the API we're using is currently undocumented!
-  val lowTemp = todayForecast.temp_min ?: if (currentInfo.now_label == "Max") {
-    currentInfo.temp_later
-  } else {
-    currentInfo.temp_now
-  }
-
-  // Returned `DateForecasts` always include today as the first element in the list.
-  // To get just the upcoming DateForecasts, we create a copy without the first element.
-  val upcomingForecasts: List<DateForecast> = dateForecasts.drop(1)
-
-  return@supervisorScope Forecast(
-    updateTime = Instant.now(clock),
+  return@supervisorScope buildForecast(
     location = location,
-    iconDescriptor = todayForecast.icon_descriptor,
-    night = currentInfo.is_night,
-    currentTemp = observations.temp,
-    tempFeelsLike = observations.temp_feels_like,
-    humidity = observations.humidity,
-    wind = observations.wind,
-    highTemp = todayForecast.temp_max,
-    lowTemp = lowTemp,
-    todayForecast = todayForecast,
-    hourlyForecasts = threeHourlyForecasts,
-    upcomingForecasts = upcomingForecasts
+    observations = observations.await(),
+    daily = daily.await(),
+    threeHourly = threeHourly.await(),
+    oneHourly = oneHourly.await(),
+    astro = astro.await(),
+    texts = texts.await(),
+    now = Instant.now(clock),
   )
 }

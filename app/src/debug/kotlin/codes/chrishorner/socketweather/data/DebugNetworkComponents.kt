@@ -83,7 +83,6 @@ class DebugNetworkComponents(
         }
       )
       .client(httpClient)
-      .addConverterFactory(EnvelopeConverter)
       .addConverterFactory(MoshiConverterFactory.create(moshi))
       .build()
 

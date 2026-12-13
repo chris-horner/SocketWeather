@@ -40,8 +40,7 @@ class RealLocationResolver(
     }
 
     return try {
-      val searchResults = api.searchForLocation("$latitude,$longitude")
-      val location = api.getLocation(searchResults[0].geohash)
+      val location = api.searchByDeviceCoordinate(latitude, longitude).toLocation()
       Success(location)
     } catch (e: JsonDataException) {
       Timber.e(e, "Failed to resolve location due to malformed data.")

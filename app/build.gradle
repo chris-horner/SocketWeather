@@ -1,95 +1,89 @@
 plugins {
+  alias(libs.plugins.android.application)
+  alias(libs.plugins.kotlin.compose)
+  alias(libs.plugins.kotlin.parcelize)
   alias(libs.plugins.ksp)
+  alias(libs.plugins.playPublisher)
 }
-
-apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
-apply plugin: 'app.cash.molecule'
-apply plugin: 'kotlin-parcelize'
-apply plugin: 'com.github.triplet.play'
 
 def versionMajor = 1
 def versionMinor = 0
 def versionPatch = 2
 
 android {
-  compileSdkVersion libs.versions.compileSdk.get().toInteger()
-  namespace 'codes.chrishorner.socketweather'
+  compileSdk {
+    version = release(libs.versions.compileSdk.get().toInteger()) {
+      minorApiLevel = libs.versions.compileSdkMinor.get().toInteger()
+    }
+  }
+  namespace = 'codes.chrishorner.socketweather'
 
   defaultConfig {
-    applicationId "codes.chrishorner.socketweather"
-    minSdkVersion libs.versions.minSdk.get().toInteger()
-    targetSdkVersion libs.versions.compileSdk.get().toInteger()
-    versionCode versionMajor * 10000 + versionMinor * 1000 + versionPatch
-    versionName "${versionMajor}.${versionMinor}.${versionPatch}"
+    applicationId = "codes.chrishorner.socketweather"
+    minSdk = libs.versions.minSdk.get().toInteger()
+    targetSdk = libs.versions.targetSdk.get().toInteger()
+    versionCode = versionMajor * 10000 + versionMinor * 1000 + versionPatch
+    versionName = "${versionMajor}.${versionMinor}.${versionPatch}"
   }
 
   sourceSets {
-    main.java.srcDirs += 'src/main/kotlin'
-    debug.java.srcDirs += 'src/debug/kotlin'
-    release.java.srcDirs += 'src/release/kotlin'
-    test.java.srcDirs += 'src/test/kotlin'
-    benchmark.java.srcDirs += 'src/release/kotlin'
+    benchmark.kotlin.srcDir 'src/release/kotlin'
   }
 
   signingConfigs {
     debug {
-      storeFile file('keys/debug.keystore')
-      storePassword 'android'
-      keyAlias 'androiddebugkey'
+      storeFile = file('keys/debug.keystore')
+      storePassword = 'android'
+      keyAlias = 'androiddebugkey'
     }
 
     release {
       def uploadKey = file('keys/upload.keystore')
-      storeFile uploadKey.exists() ? uploadKey : file('keys/debug.keystore')
-      storePassword System.getenv("socket_weather_password") ?: 'android'
-      keyAlias System.getenv("socket_weather_alias") ?: 'androiddebugkey'
-      keyPassword System.getenv("socket_weather_password") ?: 'android'
+      storeFile = uploadKey.exists() ? uploadKey : file('keys/debug.keystore')
+      storePassword = System.getenv("socket_weather_password") ?: 'android'
+      keyAlias = System.getenv("socket_weather_alias") ?: 'androiddebugkey'
+      keyPassword = System.getenv("socket_weather_password") ?: 'android'
     }
   }
 
   buildTypes {
     debug {
-      versionNameSuffix '-DEBUG'
-      applicationIdSuffix '.debug'
-      signingConfig signingConfigs.debug
+      versionNameSuffix = '-DEBUG'
+      applicationIdSuffix = '.debug'
+      signingConfig = signingConfigs.debug
     }
 
     release {
-      minifyEnabled true
-      shrinkResources true
-      signingConfig signingConfigs.release
+      minifyEnabled = true
+      shrinkResources = true
+      signingConfig = signingConfigs.release
       proguardFiles file('shrinker_rules.pro')
     }
 
     benchmark {
       initWith buildTypes.release
-      signingConfig signingConfigs.debug
+      signingConfig = signingConfigs.debug
       matchingFallbacks = ['release']
       applicationIdSuffix = '.benchmark'
     }
   }
 
   compileOptions {
-    coreLibraryDesugaringEnabled true
-    sourceCompatibility JavaVersion.VERSION_17
-    targetCompatibility JavaVersion.VERSION_17
-  }
-
-  kotlinOptions {
-    jvmTarget = JavaVersion.VERSION_17
+    coreLibraryDesugaringEnabled = true
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
   }
 
   buildFeatures {
-    compose true
-    buildConfig true
+    compose = true
+    buildConfig = true
   }
 
   testOptions {
     unitTests.returnDefaultValues = true
   }
 
-  packagingOptions {
+  packaging {
     resources {
       excludes += ['**/*.kotlin_metadata', 'META-INF/*.kotlin_module', 'META-INF/*.properties', '/*.properties']
     }
@@ -101,7 +95,7 @@ android {
     }
   }
   lint {
-    disable 'InvalidPackage'
+    disable += 'InvalidPackage'
   }
 }
 
@@ -111,19 +105,18 @@ play {
   resolutionStrategy = com.github.triplet.gradle.androidpublisher.ResolutionStrategy.IGNORE
 }
 
-tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
-  kotlinOptions.freeCompilerArgs += [
-    '-Xcontext-receivers',
-    '-Xopt-in=kotlin.Experimental',
-    '-Xopt-in=kotlinx.coroutines.FlowPreview',
-    '-Xopt-in=kotlinx.coroutines.ExperimentalCoroutinesApi',
-    '-Xopt-in=kotlin.ExperimentalStdlibApi',
-    '-Xopt-in=kotlin.time.ExperimentalTime',
-    '-Xopt-in=androidx.compose.foundation.layout.ExperimentalLayoutApi',
-    '-Xopt-in=androidx.compose.material.ExperimentalMaterialApi',
-    '-Xopt-in=androidx.compose.material3.ExperimentalMaterial3Api',
-    '-Xopt-in=androidx.compose.animation.ExperimentalAnimationApi'
-  ]
+kotlin {
+  compilerOptions {
+    optIn.addAll(
+      'kotlinx.coroutines.FlowPreview',
+      'kotlinx.coroutines.ExperimentalCoroutinesApi',
+      'kotlin.ExperimentalStdlibApi',
+      'kotlin.time.ExperimentalTime',
+      'androidx.compose.foundation.layout.ExperimentalLayoutApi',
+      'androidx.compose.material3.ExperimentalMaterial3Api',
+      'androidx.compose.animation.ExperimentalAnimationApi',
+    )
+  }
 }
 
 dependencies {
@@ -162,6 +155,7 @@ dependencies {
   implementation libs.leakcanary.objectWatcher
   debugImplementation libs.leakcanary.android
   implementation libs.lifecycle
+  implementation libs.molecule
   implementation libs.moshi.core
   ksp libs.moshi.kotlinCodegen
   implementation libs.moshix.sealedRuntime
@@ -178,5 +172,6 @@ dependencies {
   testImplementation libs.truth
   testImplementation libs.turbine
   implementation libs.voyager.navigator
+  implementation libs.voyager.screenModel
   implementation libs.voyager.transitions
 }

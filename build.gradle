@@ -1,30 +1,14 @@
-buildscript {
-  repositories {
-    google()
-    mavenCentral()
-    maven { url "https://plugins.gradle.org/m2/" }
-  }
-
-  dependencies {
-    classpath libs.gradlePlugin.android
-    classpath libs.gradlePlugin.kotlin
-    classpath libs.gradlePlugin.molecule
-    classpath libs.gradlePlugin.playPublisher
-  }
+plugins {
+  alias(libs.plugins.android.application) apply false
+  alias(libs.plugins.android.test) apply false
+  alias(libs.plugins.kotlin.compose) apply false
+  alias(libs.plugins.kotlin.parcelize) apply false
+  alias(libs.plugins.ksp) apply false
+  alias(libs.plugins.playPublisher) apply false
 }
 
-allprojects {
-  repositories {
-    google()
-    mavenCentral()
-  }
-}
-
-task clean(type: Delete) {
-  delete rootProject.buildDir
-}
-
-task updateBaselineProfile(type: Copy, dependsOn: ':benchmark:pixel6Api31BenchmarkAndroidTest') {
+tasks.register('updateBaselineProfile', Copy) {
+  dependsOn ':benchmark:pixel6Api31BenchmarkAndroidTest'
   from project(':benchmark').layout.buildDirectory.dir('outputs/managed_device_android_test_additional_output/pixel6Api31/BaselineProfileGenerator_generate-baseline-prof.txt')
   into project(':app').layout.projectDirectory.dir('src/main')
   rename 'BaselineProfileGenerator_generate-baseline-prof.txt', 'baseline-prof.txt'

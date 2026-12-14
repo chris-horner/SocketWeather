@@ -157,7 +157,7 @@ private fun LocationSwitcherContent(
           modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 64.dp)
-            .animateItemPlacement(animationSpec = spring())
+            .animateItem(fadeInSpec = null, fadeOutSpec = null, placementSpec = spring())
             .clickable { onEvent(HomeEvent.SwitchLocation(item.selection)) },
         ) {
           if (item.showTrackingIcon) {

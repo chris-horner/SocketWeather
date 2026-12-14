@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -179,9 +178,7 @@ private fun ToolbarTitle(state: HomeState, onClick: () -> Unit) {
 
     Column(
       verticalArrangement = Arrangement.Center,
-      modifier = Modifier
-        .fillMaxHeight()
-        .weight(1f)
+      modifier = Modifier.weight(1f)
     ) {
       Row(verticalAlignment = Alignment.CenterVertically) {
         Text(state.toolbarTitle, style = MaterialTheme.typography.headlineSmall)

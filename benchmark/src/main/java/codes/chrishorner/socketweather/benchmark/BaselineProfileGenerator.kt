@@ -1,6 +1,5 @@
 package codes.chrishorner.socketweather.benchmark
 
-import androidx.benchmark.macro.ExperimentalBaselineProfilesApi
 import androidx.benchmark.macro.junit4.BaselineProfileRule
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Direction
@@ -8,13 +7,12 @@ import androidx.test.uiautomator.Until
 import org.junit.Rule
 import org.junit.Test
 
-@ExperimentalBaselineProfilesApi
 class BaselineProfileGenerator {
   @get:Rule
   val baselineProfileRule = BaselineProfileRule()
 
   @Test
-  fun generate() = baselineProfileRule.collectBaselineProfile("codes.chrishorner.socketweather.benchmark") {
+  fun generate() = baselineProfileRule.collect("codes.chrishorner.socketweather.benchmark") {
     pressHome()
     startActivityAndWait { intent ->
       intent.putExtra("open_at_location_picker", true)

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
@@ -106,7 +105,7 @@ private fun RainRadarUi(state: RainRadarState, onBackPressed: () -> Unit = {}) {
           Icon(Rounded.ArrowBack, contentDescription = stringResource(R.string.rainRadar_backDesc))
         }
       },
-      colors = TopAppBarDefaults.smallTopAppBarColors(
+      colors = TopAppBarDefaults.topAppBarColors(
         containerColor = MaterialTheme.colorScheme.background.copy(alpha = 0.6f)
       ),
     )
@@ -176,9 +175,7 @@ private fun ToolbarTitle(subtitle: String, loading: Boolean) {
 
     Column(
       verticalArrangement = Arrangement.Center,
-      modifier = Modifier
-        .fillMaxHeight()
-        .weight(1f)
+      modifier = Modifier.weight(1f)
     ) {
       Text(stringResource(R.string.rainRadar_title), style = MaterialTheme.typography.headlineSmall)
       Text(text = subtitle, style = MaterialTheme.typography.bodySmall)

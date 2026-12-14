@@ -1,6 +1,6 @@
 package codes.chrishorner.socketweather.test
 
-import app.cash.molecule.RecompositionClock
+import app.cash.molecule.RecompositionMode
 import app.cash.molecule.moleculeFlow
 import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
@@ -11,7 +11,7 @@ suspend fun <Event, State> Presenter<Event, State>.test(
   validate: suspend PresenterTester<Event, State>.() -> Unit,
 ) {
   val events = MutableSharedFlow<Event>(replay = 20)
-  moleculeFlow(clock = RecompositionClock.Immediate) { states(events) }.test {
+  moleculeFlow(mode = RecompositionMode.Immediate) { states(events) }.test {
     val tester = PresenterTester(this, events)
     tester.validate()
     tester.ensureAllEventsConsumed()

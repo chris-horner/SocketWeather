@@ -38,7 +38,8 @@ class FakeNavigator(vararg initialScreens: Screen<*, *>) : Navigator {
 
   override fun pop() {
     if (!canPop) return
-    stack.removeLast()
+    // Not removeLast(): newer JDK/Android SDKs make that resolve to a member missing on older runtimes.
+    stack.removeAt(stack.lastIndex)
     changes.add(stack.toList())
   }
 

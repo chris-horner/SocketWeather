@@ -7,7 +7,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
-import app.cash.molecule.RecompositionClock
+import app.cash.molecule.RecompositionMode
 import app.cash.molecule.launchMolecule
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.ScreenModelStore
@@ -97,7 +97,7 @@ private class MoleculeScreenModel<Event, State>(
   presenter: Presenter<Event, State>,
 ) : ScreenModel {
   val events = MutableSharedFlow<Event>(extraBufferCapacity = 1)
-  val states = moleculeScope.launchMolecule(RecompositionClock.Immediate) { presenter.states(events) }
+  val states = moleculeScope.launchMolecule(RecompositionMode.Immediate) { presenter.states(events) }
 }
 
 private val ScreenModel.moleculeScope: CoroutineScope

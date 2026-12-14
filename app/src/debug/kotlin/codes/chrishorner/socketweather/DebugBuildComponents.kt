@@ -1,6 +1,8 @@
 package codes.chrishorner.socketweather
 
 import android.app.Application
+import android.os.StrictMode
+import android.os.StrictMode.ThreadPolicy
 import androidx.annotation.MainThread
 import codes.chrishorner.socketweather.data.DataConfig
 import codes.chrishorner.socketweather.data.DebugDeviceLocator
@@ -26,6 +28,20 @@ private object DebugBuildComponents : BuildTypeComponents {
 
   override fun createNetworkComponents(app: Application): NetworkComponents {
     networkComponents?.let { return it }
-    return DebugNetworkComponents(app, DataConfig.API_ENDPOINT, DataConfig.moshi).also { networkComponents = it }
+
+    // OkHttp eagerly builds its SSLContext and reports that as a StrictMode slow call.
+    return allowMainThreadSlowCalls {
+      DebugNetworkComponents(app, DataConfig.API_ENDPOINT, DataConfig.moshi)
+    }.also { networkComponents = it }
+  }
+}
+
+private inline fun <R> allowMainThreadSlowCalls(block: () -> R): R {
+  val originalPolicy = StrictMode.getThreadPolicy()
+  StrictMode.setThreadPolicy(ThreadPolicy.Builder(originalPolicy).permitCustomSlowCalls().build())
+  try {
+    return block()
+  } finally {
+    StrictMode.setThreadPolicy(originalPolicy)
   }
 }

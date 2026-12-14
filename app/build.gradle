@@ -1,5 +1,5 @@
 plugins {
-  id 'com.google.devtools.ksp' version '1.8.20-1.0.11'
+  alias(libs.plugins.ksp)
 }
 
 apply plugin: 'com.android.application'
@@ -13,13 +13,13 @@ def versionMinor = 0
 def versionPatch = 2
 
 android {
-  compileSdkVersion versions.compileSdk
+  compileSdkVersion libs.versions.compileSdk.get().toInteger()
   namespace 'codes.chrishorner.socketweather'
 
   defaultConfig {
     applicationId "codes.chrishorner.socketweather"
-    minSdkVersion versions.minSdk
-    targetSdkVersion versions.compileSdk
+    minSdkVersion libs.versions.minSdk.get().toInteger()
+    targetSdkVersion libs.versions.compileSdk.get().toInteger()
     versionCode versionMajor * 10000 + versionMinor * 1000 + versionPatch
     versionName "${versionMajor}.${versionMinor}.${versionPatch}"
   }
@@ -127,56 +127,56 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
 }
 
 dependencies {
-  implementation deps.accompanist.systemUiController
-  implementation deps.androidx.core
-  implementation deps.androidx.activityCompose
-  implementation deps.androidx.profileInstaller
-  implementation deps.androidx.workManager
-  implementation deps.compose.material.core
-  implementation deps.compose.material.icons
-  implementation deps.compose.material.iconsExtended
-  debugImplementation(deps.compose.material.m2) {
+  implementation libs.accompanist.systemUiController
+  implementation libs.androidx.core
+  implementation libs.androidx.activityCompose
+  implementation libs.androidx.profileInstaller
+  implementation libs.androidx.workManager
+  implementation libs.compose.material.core
+  implementation libs.compose.material.icons
+  implementation libs.compose.material.iconsExtended
+  debugImplementation(libs.compose.material.m2) {
     because 'debugDrawer still uses Material 2'
   }
-  implementation deps.compose.ui
-  implementation deps.compose.uiGraphics
-  implementation deps.compose.uiTooling
-  implementation platform(deps.composeBom)
-  implementation deps.coroutines.android
-  testImplementation deps.coroutines.test
-  implementation deps.datastore.core
-  debugImplementation deps.datastore.preferences
-  debugImplementation (deps.debugDrawer.base) {
+  implementation libs.compose.ui
+  implementation libs.compose.uiGraphics
+  implementation libs.compose.uiTooling
+  implementation platform(libs.composeBom)
+  implementation libs.coroutines.android
+  testImplementation libs.coroutines.test
+  implementation libs.datastore.core
+  debugImplementation libs.datastore.preferences
+  debugImplementation (libs.debugDrawer.base) {
     // Remove once this is merged: https://github.com/alorma/Compose-Debug-Drawer/pull/21/files
     exclude group: 'androidx.compose.ui', module: 'ui-test-junit4'
     exclude group: 'androidx.compose.ui', module: 'ui-test-manifest'
   }
-  debugImplementation (deps.debugDrawer.modules) {
+  debugImplementation (libs.debugDrawer.modules) {
     exclude group: 'androidx.compose.ui', module: 'ui-test-junit4'
     exclude group: 'androidx.compose.ui', module: 'ui-test-manifest'
   }
-  implementation deps.glance
-  coreLibraryDesugaring deps.jdkDesugar
-  testImplementation deps.junit
-  implementation deps.kotlin.reflect
-  implementation deps.leakcanary.objectWatcher
-  debugImplementation deps.leakcanary.android
-  implementation deps.lifecycle
-  implementation deps.moshi.core
-  ksp deps.moshi.kotlinCodegen
-  implementation deps.moshix.sealedRuntime
-  ksp deps.moshix.sealedCodegen
-  implementation deps.okhttp.core
-  debugImplementation deps.okhttp.logging
-  testImplementation deps.okhttp.mock
-  implementation deps.osmdroid
-  implementation deps.retrofit.core
-  debugImplementation deps.retrofit.mock
-  implementation deps.retrofit.moshi
-  testImplementation deps.testParameterInjector
-  implementation deps.timber
-  testImplementation deps.truth
-  testImplementation deps.turbine
-  implementation deps.voyager.navigator
-  implementation deps.voyager.transitions
+  implementation libs.glance
+  coreLibraryDesugaring libs.jdkDesugar
+  testImplementation libs.junit
+  implementation libs.kotlin.reflect
+  implementation libs.leakcanary.objectWatcher
+  debugImplementation libs.leakcanary.android
+  implementation libs.lifecycle
+  implementation libs.moshi.core
+  ksp libs.moshi.kotlinCodegen
+  implementation libs.moshix.sealedRuntime
+  ksp libs.moshix.sealedCodegen
+  implementation libs.okhttp.core
+  debugImplementation libs.okhttp.logging
+  testImplementation libs.okhttp.mock
+  implementation libs.osmdroid
+  implementation libs.retrofit.core
+  debugImplementation libs.retrofit.mock
+  implementation libs.retrofit.moshi
+  testImplementation libs.testParameterInjector
+  implementation libs.timber
+  testImplementation libs.truth
+  testImplementation libs.turbine
+  implementation libs.voyager.navigator
+  implementation libs.voyager.transitions
 }

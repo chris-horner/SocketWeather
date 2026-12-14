@@ -7,7 +7,7 @@ plugins {
 
 android {
   namespace 'codes.chrishorner.socketweather.benchmarks'
-  compileSdk versions.compileSdk
+  compileSdk libs.versions.compileSdk.get().toInteger()
 
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11
@@ -19,8 +19,8 @@ android {
   }
 
   defaultConfig {
-    minSdkVersion versions.minSdk
-    targetSdkVersion versions.compileSdk
+    minSdkVersion libs.versions.minSdk.get().toInteger()
+    targetSdkVersion libs.versions.compileSdk.get().toInteger()
     testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
   }
 
@@ -49,10 +49,10 @@ android {
 }
 
 dependencies {
-  implementation deps.androidx.benchmarkJunit4
-  implementation deps.androidx.junitRunner
-  implementation deps.androidx.uiAutomator
-  implementation deps.junit
+  implementation libs.androidx.benchmarkJunit4
+  implementation libs.androidx.junitRunner
+  implementation libs.androidx.uiAutomator
+  implementation libs.junit
 }
 
 androidComponents {

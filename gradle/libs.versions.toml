@@ -1,0 +1,106 @@
+[versions]
+compileSdk = "33"
+minSdk = "24"
+accompanist = "0.25.1"
+androidGradlePlugin = "8.0.2"
+androidxActivity = "1.6.1"
+androidxJunitRunner = "1.1.4"
+androidxCore = "1.9.0"
+benchmark = "1.1.1"
+composeBom = "2023.05.01"
+coroutines = "1.6.4"
+datastore = "1.0.0"
+debugDrawer = "0.26.0"
+glance = "1.0.0-beta01"
+jdkDesugar = "1.1.5"
+junit = "4.13.2"
+kotlin = "1.8.20"
+ksp = "1.8.20-1.0.11"
+leakcanary = "2.9.1"
+lifecycle = "2.5.1"
+molecule = "0.9.0"
+moshi = "1.15.0"
+moshix = "0.22.1"
+okhttp = "4.11.0"
+osmdroid = "6.1.13"
+playPublisher = "3.7.0"
+profileInstaller = "1.3.1"
+retrofit = "2.9.0"
+testParameterInjector = "1.9"
+timber = "4.7.1"
+truth = "1.1.3"
+turbine = "0.12.0"
+uiAutomator = "2.2.0"
+voyager = "1.0.0-rc03"
+workManager = "2.7.1"
+
+[libraries]
+accompanist-systemUiController = { module = "com.google.accompanist:accompanist-systemuicontroller", version.ref = "accompanist" }
+
+androidx-core = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
+androidx-activityCompose = { module = "androidx.activity:activity-compose", version.ref = "androidxActivity" }
+androidx-benchmarkJunit4 = { module = "androidx.benchmark:benchmark-macro-junit4", version.ref = "benchmark" }
+androidx-junitRunner = { module = "androidx.test.ext:junit", version.ref = "androidxJunitRunner" }
+androidx-profileInstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "profileInstaller" }
+androidx-uiAutomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "uiAutomator" }
+androidx-workManager = { module = "androidx.work:work-runtime-ktx", version.ref = "workManager" }
+
+composeBom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+compose-material-m2 = { module = "androidx.compose.material:material" }
+compose-material-core = { module = "androidx.compose.material3:material3" }
+compose-material-icons = { module = "androidx.compose.material:material-icons-core" }
+compose-material-iconsExtended = { module = "androidx.compose.material:material-icons-extended" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-uiGraphics = { module = "androidx.compose.ui:ui-graphics" }
+compose-uiTooling = { module = "androidx.compose.ui:ui-tooling" }
+
+coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+
+datastore-core = { module = "androidx.datastore:datastore", version.ref = "datastore" }
+datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
+
+debugDrawer-base = { module = "com.github.alorma:drawer-base", version.ref = "debugDrawer" }
+debugDrawer-modules = { module = "com.github.alorma:drawer-modules", version.ref = "debugDrawer" }
+
+glance = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
+jdkDesugar = { module = "com.android.tools:desugar_jdk_libs", version.ref = "jdkDesugar" }
+junit = { module = "junit:junit", version.ref = "junit" }
+
+kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
+
+leakcanary-android = { module = "com.squareup.leakcanary:leakcanary-android", version.ref = "leakcanary" }
+leakcanary-objectWatcher = { module = "com.squareup.leakcanary:leakcanary-object-watcher-android", version.ref = "leakcanary" }
+
+lifecycle = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycle" }
+
+moshi-core = { module = "com.squareup.moshi:moshi", version.ref = "moshi" }
+moshi-kotlinCodegen = { module = "com.squareup.moshi:moshi-kotlin-codegen", version.ref = "moshi" }
+moshix-sealedRuntime = { module = "dev.zacsweers.moshix:moshi-sealed-runtime", version.ref = "moshix" }
+moshix-sealedCodegen = { module = "dev.zacsweers.moshix:moshi-sealed-codegen", version.ref = "moshix" }
+
+okhttp-core = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
+okhttp-logging = { module = "com.squareup.okhttp3:logging-interceptor", version.ref = "okhttp" }
+okhttp-mock = { module = "com.squareup.okhttp3:mockwebserver", version.ref = "okhttp" }
+
+osmdroid = { module = "org.osmdroid:osmdroid-android", version.ref = "osmdroid" }
+
+retrofit-core = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
+retrofit-mock = { module = "com.squareup.retrofit2:retrofit-mock", version.ref = "retrofit" }
+retrofit-moshi = { module = "com.squareup.retrofit2:converter-moshi", version.ref = "retrofit" }
+
+testParameterInjector = { module = "com.google.testparameterinjector:test-parameter-injector", version.ref = "testParameterInjector" }
+timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
+truth = { module = "com.google.truth:truth", version.ref = "truth" }
+turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
+
+voyager-navigator = { module = "cafe.adriel.voyager:voyager-navigator", version.ref = "voyager" }
+voyager-transitions = { module = "cafe.adriel.voyager:voyager-transitions", version.ref = "voyager" }
+
+gradlePlugin-android = { module = "com.android.tools.build:gradle", version.ref = "androidGradlePlugin" }
+gradlePlugin-kotlin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+gradlePlugin-molecule = { module = "app.cash.molecule:molecule-gradle-plugin", version.ref = "molecule" }
+gradlePlugin-playPublisher = { module = "com.github.triplet.gradle:play-publisher", version.ref = "playPublisher" }
+
+[plugins]
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

@@ -1,6 +1,4 @@
 buildscript {
-  apply from: 'gradle/dependencies.gradle'
-
   repositories {
     google()
     mavenCentral()
@@ -8,10 +6,10 @@ buildscript {
   }
 
   dependencies {
-    classpath deps.androidGradlePlugin
-    classpath deps.kotlin.gradlePlugin
-    classpath deps.molecule
-    classpath deps.playPublisher
+    classpath libs.gradlePlugin.android
+    classpath libs.gradlePlugin.kotlin
+    classpath libs.gradlePlugin.molecule
+    classpath libs.gradlePlugin.playPublisher
   }
 }
 

@@ -3,7 +3,6 @@ compileSdk = "37"
 compileSdkMinor = "1"
 minSdk = "24"
 targetSdk = "37"
-accompanist = "0.36.0"
 androidGradlePlugin = "9.5.3"
 androidxActivity = "1.13.0"
 androidxJunitRunner = "1.3.0"
@@ -37,7 +36,6 @@ voyager = "2.2.21-1.10.3"
 workManager = "2.12.0"
 
 [libraries]
-accompanist-systemUiController = { module = "com.google.accompanist:accompanist-systemuicontroller", version.ref = "accompanist" }
 
 androidx-core = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
 androidx-activityCompose = { module = "androidx.activity:activity-compose", version.ref = "androidxActivity" }

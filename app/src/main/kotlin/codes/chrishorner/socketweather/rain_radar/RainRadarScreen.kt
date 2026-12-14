@@ -5,10 +5,10 @@ import android.content.Intent
 import android.content.Intent.ACTION_VIEW
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
+import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -45,6 +46,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.net.toUri
+import androidx.core.view.WindowCompat
 import codes.chrishorner.socketweather.Navigator
 import codes.chrishorner.socketweather.R
 import codes.chrishorner.socketweather.Screen
@@ -54,7 +56,6 @@ import codes.chrishorner.socketweather.rain_radar.map.isLoading
 import codes.chrishorner.socketweather.rain_radar.map.rememberMapViewWithLifecycle
 import codes.chrishorner.socketweather.styles.LightColorScheme
 import codes.chrishorner.socketweather.styles.copyright
-import com.google.accompanist.systemuicontroller.rememberSystemUiController
 import kotlinx.parcelize.Parcelize
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.overlay.TilesOverlay
@@ -69,14 +70,20 @@ object RainRadarScreen : Screen<RainRadarBackPressEvent, RainRadarState> {
 
   @Composable
   override fun Content(state: RainRadarState, onEvent: (RainRadarBackPressEvent) -> Unit) {
-    val systemUiController = rememberSystemUiController()
-    val useDarkIcons = !isSystemInDarkTheme()
+    val window = LocalActivity.current?.window
+    val view = LocalView.current
 
     // Force dark system icons while viewing this screen.
-    DisposableEffect(Unit) {
-      systemUiController.setSystemBarsColor(Color.Transparent, darkIcons = true)
+    DisposableEffect(window, view) {
+      if (window == null) return@DisposableEffect onDispose {}
+      val controller = WindowCompat.getInsetsController(window, view)
+      val originalLightStatusBars = controller.isAppearanceLightStatusBars
+      val originalLightNavigationBars = controller.isAppearanceLightNavigationBars
+      controller.isAppearanceLightStatusBars = true
+      controller.isAppearanceLightNavigationBars = true
       onDispose {
-        systemUiController.setSystemBarsColor(Color.Transparent, darkIcons = useDarkIcons)
+        controller.isAppearanceLightStatusBars = originalLightStatusBars
+        controller.isAppearanceLightNavigationBars = originalLightNavigationBars
       }
     }
 

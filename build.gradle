@@ -8,8 +8,8 @@ plugins {
 }
 
 tasks.register('updateBaselineProfile', Copy) {
-  dependsOn ':benchmark:pixel6Api31BenchmarkAndroidTest'
-  from project(':benchmark').layout.buildDirectory.dir('outputs/managed_device_android_test_additional_output/pixel6Api31/BaselineProfileGenerator_generate-baseline-prof.txt')
+  dependsOn ':benchmark:pixel6Api35BenchmarkAndroidTest'
+  from project(':benchmark').layout.buildDirectory.dir('outputs/managed_device_android_test_additional_output/benchmark/pixel6Api35/BaselineProfileGenerator_generate-baseline-prof.txt')
   into project(':app').layout.projectDirectory.dir('src/main')
   rename 'BaselineProfileGenerator_generate-baseline-prof.txt', 'baseline-prof.txt'
 }

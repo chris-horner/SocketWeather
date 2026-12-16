@@ -1,3 +1,2 @@
-- 💔 Fixed BOM breaking how hourly forecasts are delivered
-- 🌧 Disabled the rain radar after BOM broke it
-- ⚙️ Fixed tap events on home screen widget
+- 🩹 Update to BOMs current undocumented API after their old one shut down
+- ⚙️ Update Android libraries - should have some performance wins
